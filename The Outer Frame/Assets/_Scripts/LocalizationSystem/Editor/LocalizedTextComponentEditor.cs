@@ -10,30 +10,45 @@ using System.Collections.Generic;
 
 public static class LocalizedTextComponentEditor
 {
+     private static readonly Dictionary<InGameTextType, string> FolderNames = new()
+{
+    { InGameTextType.noType, "General" },
+    { InGameTextType.UI, "UI" },
+    { InGameTextType.PC_UI, "PCUI" },
+    { InGameTextType.BoardPostit, "BoardPostit" },
+    { InGameTextType.Ideas, "Ideas" },
+    { InGameTextType.BoardPhoto, "BoardPhoto" },
+    { InGameTextType.WirePhone_UI, "WirePhoneUI" },
+    { InGameTextType.TutorialPostit, "TutorialPostit" }
+};
+
+
     private const string folder =
        "Assets/ScriptableObjects/InGameTexts";
 
     [MenuItem("Tools/Localization/Synchronize InGameTexts")]
     public static void Synchronize()
     {
-        EnsureFolder();
+        {
+            int created = 0;
+            int updated = 0;
+            int unchanged = 0;
 
-        int created = 0;
-        int updated = 0;
-        int unchanged = 0;
+            EnsureFolder();
 
-        SynchronizePrefabs(ref created, ref updated, ref unchanged);
-        SynchronizeScenes(ref created, ref updated, ref unchanged);
+            SynchronizePrefabs(ref created, ref updated, ref unchanged);
+            SynchronizeScenes(ref created, ref updated, ref unchanged);
 
-        AssetDatabase.SaveAssets();
-        AssetDatabase.Refresh();
+            AssetDatabase.SaveAssets();
+            AssetDatabase.Refresh();
 
-        Debug.Log(
-            $"InGameText Synchronization Complete!\n" +
-            $"Created: {created}\n" +
-            $"Updated: {updated}\n" +
-            $"Unchanged: {unchanged}"
-        );
+            Debug.Log(
+                $"InGameText Synchronization Complete!\n" +
+                $"Created: {created}\n" +
+                $"Updated: {updated}\n" +
+                $"Unchanged: {unchanged}"
+            );
+        }
     }
 
     // =====================================
@@ -159,11 +174,12 @@ public static class LocalizedTextComponentEditor
         InGameText content;
 
         bool changed = GetOrCreateContent(
-            tmp.text,
-            component.Content,
-            component.GetAssetName(),
-            out content
-        );
+         tmp.text,
+         component.Content,
+         component.GetAssetName(),
+         component.GetTextType(),
+         out content
+     );
 
         if (component.Content != content)
         {
@@ -212,6 +228,7 @@ public static class LocalizedTextComponentEditor
                 text,
                 existing,
                 "",
+                component.Contents[i].GetInGameTextType(),
                 out content
             );
 
@@ -237,16 +254,17 @@ public static class LocalizedTextComponentEditor
     // =====================================
 
     private static bool GetOrCreateContent(
-        string text,
-        InGameText existing,
-        string assetName,
-        out InGameText content)
+    string text,
+    InGameText existing,
+    string assetName,
+    InGameTextType textType,
+    out InGameText content)
     {
         content = existing;
 
         if (existing == null)
         {
-            content = CreateContent(text, assetName);
+            content = CreateContent(text, assetName, textType);
             return true;
         }
 
@@ -260,20 +278,30 @@ public static class LocalizedTextComponentEditor
         return false;
     }
 
-    private static InGameText CreateContent(
-        string text,
-        string assetName)
+        private static InGameText CreateContent(
+    string text,
+    string assetName,
+    InGameTextType textType)
     {
         string fileName = GetAssetName(text, assetName);
 
+        string subfolder = FolderNames.TryGetValue(textType, out string folderName)
+            ? folderName
+            : "General";
+
+        string targetFolder = $"{folder}/{subfolder}";
+
+        EnsureCategoryFolder(subfolder);
+
         string path = AssetDatabase.GenerateUniqueAssetPath(
-            $"{folder}/{fileName}.asset"
+            $"{targetFolder}/{fileName}.asset"
         );
 
         InGameText content =
             ScriptableObject.CreateInstance<InGameText>();
 
         content.SetText(text);
+        content.SetTextType(textType);
 
         AssetDatabase.CreateAsset(content, path);
         DataServiceEditor.Register(content);
@@ -313,6 +341,16 @@ public static class LocalizedTextComponentEditor
         else
             updated++;
     }
+
+    private static void EnsureCategoryFolder(string folderName)
+{
+    string path = $"{folder}/{folderName}";
+
+    if (!AssetDatabase.IsValidFolder(path))
+    {
+        AssetDatabase.CreateFolder(folder, folderName);
+    }
+}
 
     // =====================================
     // ASSET NAME

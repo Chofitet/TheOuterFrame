@@ -191,7 +191,8 @@ public class DataBaseType : ContentType,  IReseteableScriptableObject, ILocaliza
         yield return new LocalizationEntry(
            "text",
            nameof(text),
-           text
+           text,
+           1000000
        );
 
         Dictionary<int, string> fields = GetDataFieldsInfo();
@@ -201,7 +202,8 @@ public class DataBaseType : ContentType,  IReseteableScriptableObject, ILocaliza
             yield return new LocalizationEntry(
                  $"db_{field.Key}",
                  field.Key.ToString(),
-                 field.Value
+                 field.Value,
+                 19
              );
         }
 

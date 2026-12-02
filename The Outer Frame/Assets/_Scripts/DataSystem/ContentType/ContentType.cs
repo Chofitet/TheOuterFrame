@@ -12,10 +12,6 @@ abstract public class ContentType : DataType, ILocalizable
 
     public IReadOnlyList<FindableWordData> FindableWords => findableWords;
 
-    [SerializeField]
-    private List<LocalizedText> localizedTexts =
-        new List<LocalizedText>();
-
     public void SetFindableWords(List<FindableWordData> words)
     {
         findableWords = words;

@@ -135,8 +135,9 @@ GameObject:
   - component: {fileID: 4198455}
   - component: {fileID: 4198457}
   - component: {fileID: 4198458}
+  - component: {fileID: 4198459}
   m_Layer: 5
-  m_Name: Texto1
+  m_Name: Intro_Text1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -158,7 +159,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 174.2}
   m_SizeDelta: {x: 724.1975, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &4198455
@@ -181,7 +182,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "This is about a job\r\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  m_text: "This is about a job\r"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 04254657d17da0048975bd5488fed185, type: 2}
   m_sharedMaterial: {fileID: 7836884641927880348, guid: 04254657d17da0048975bd5488fed185, type: 2}
@@ -308,6 +309,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   FadeSpeed: 2
   fadeType: 0
+--- !u!114 &4198459
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4198453}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca8d974c85206b24085123e85f58b759, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  textField: {fileID: 4198455}
+  content: {fileID: 11400000, guid: 893bfb539f12fbe43a229c4e84b00860, type: 2}
+  AssetName: 
+  textType: 1
+  maxCharacters: 0
 --- !u!1 &22426818
 GameObject:
   m_ObjectHideFlags: 0
@@ -396,8 +414,9 @@ GameObject:
   - component: {fileID: 172769831}
   - component: {fileID: 172769829}
   - component: {fileID: 172769833}
+  - component: {fileID: 172769834}
   m_Layer: 5
-  m_Name: Texto3
+  m_Name: Intro_Text3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -419,7 +438,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 111.7}
   m_SizeDelta: {x: 724.1975, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &172769829
@@ -478,7 +497,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\n  \r\naway from the public eye, \r\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  m_text: 'away from the public eye,
+
+'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 04254657d17da0048975bd5488fed185, type: 2}
   m_sharedMaterial: {fileID: 7836884641927880348, guid: 04254657d17da0048975bd5488fed185, type: 2}
@@ -569,6 +590,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   FadeSpeed: 2
   fadeType: 0
+--- !u!114 &172769834
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 172769827}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca8d974c85206b24085123e85f58b759, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  textField: {fileID: 172769831}
+  content: {fileID: 11400000, guid: 99c6f0978b639154382df00078da41a3, type: 2}
+  AssetName: 
+  textType: 1
+  maxCharacters: 0
 --- !u!1 &556514817
 GameObject:
   m_ObjectHideFlags: 0
@@ -667,8 +705,9 @@ GameObject:
   - component: {fileID: 580136844}
   - component: {fileID: 580136842}
   - component: {fileID: 580136846}
+  - component: {fileID: 580136847}
   m_Layer: 5
-  m_Name: Texto5
+  m_Name: Intro_Text5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -690,7 +729,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 48.2}
   m_SizeDelta: {x: 724.1975, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &580136842
@@ -749,7 +788,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\n\nand the public's other icky parts.\r\r\n\r\n\n\n\n\n\n\n"
+  m_text: "and the public's other icky parts.\r\r"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 04254657d17da0048975bd5488fed185, type: 2}
   m_sharedMaterial: {fileID: 7836884641927880348, guid: 04254657d17da0048975bd5488fed185, type: 2}
@@ -840,6 +879,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   FadeSpeed: 2
   fadeType: 0
+--- !u!114 &580136847
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 580136840}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca8d974c85206b24085123e85f58b759, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  textField: {fileID: 580136844}
+  content: {fileID: 11400000, guid: cb7cdeb21b460154aae9d6e44c85a679, type: 2}
+  AssetName: 
+  textType: 1
+  maxCharacters: 0
 --- !u!1 &628361222
 GameObject:
   m_ObjectHideFlags: 0
@@ -853,8 +909,9 @@ GameObject:
   - component: {fileID: 628361226}
   - component: {fileID: 628361225}
   - component: {fileID: 628361224}
+  - component: {fileID: 628361228}
   m_Layer: 5
-  m_Name: Texto8 (1)
+  m_Name: Intro_Text9
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -876,7 +933,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -141.5, y: 0}
+  m_AnchoredPosition: {x: -120.9, y: -111}
   m_SizeDelta: {x: 724.1975, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &628361224
@@ -949,7 +1006,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\n\n\n\n\n\n\n\n\n\r\n\n     LET'S\r \r \n"
+  m_text: "LET'S\r"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 04254657d17da0048975bd5488fed185, type: 2}
   m_sharedMaterial: {fileID: 7836884641927880348, guid: 04254657d17da0048975bd5488fed185, type: 2}
@@ -1026,6 +1083,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 628361222}
   m_CullTransparentMesh: 1
+--- !u!114 &628361228
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 628361222}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca8d974c85206b24085123e85f58b759, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  textField: {fileID: 628361226}
+  content: {fileID: 11400000, guid: 8cf1bce8fa4f0844e913ad68147bbf14, type: 2}
+  AssetName: 
+  textType: 1
+  maxCharacters: 0
 --- !u!1 &669430307
 GameObject:
   m_ObjectHideFlags: 0
@@ -1039,8 +1113,9 @@ GameObject:
   - component: {fileID: 669430311}
   - component: {fileID: 669430310}
   - component: {fileID: 669430309}
+  - component: {fileID: 669430313}
   m_Layer: 5
-  m_Name: Texto8 (2)
+  m_Name: Intro_Text10
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1062,7 +1137,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -118.10001, y: 0}
+  m_AnchoredPosition: {x: -55, y: -111.4}
   m_SizeDelta: {x: 724.1975, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &669430309
@@ -1135,7 +1210,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\n\n\n\n\n\n\n\n\n\r\n\n                GET\r \r \n"
+  m_text: "GET\r"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 04254657d17da0048975bd5488fed185, type: 2}
   m_sharedMaterial: {fileID: 7836884641927880348, guid: 04254657d17da0048975bd5488fed185, type: 2}
@@ -1212,6 +1287,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 669430307}
   m_CullTransparentMesh: 1
+--- !u!114 &669430313
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 669430307}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca8d974c85206b24085123e85f58b759, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  textField: {fileID: 669430311}
+  content: {fileID: 11400000, guid: bbcdb4b3bedf76143a5d0727f351f69f, type: 2}
+  AssetName: 
+  textType: 1
+  maxCharacters: 0
 --- !u!1 &1156116361
 GameObject:
   m_ObjectHideFlags: 0
@@ -1448,8 +1540,9 @@ GameObject:
   - component: {fileID: 1376265832}
   - component: {fileID: 1376265830}
   - component: {fileID: 1376265834}
+  - component: {fileID: 1376265835}
   m_Layer: 5
-  m_Name: Texto2
+  m_Name: Intro_Text2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1471,7 +1564,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 143}
   m_SizeDelta: {x: 724.1975, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1376265830
@@ -1530,7 +1623,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\n\n  \r\na job to keep the classified away\r\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  m_text: "a job to keep the classified away\r"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 04254657d17da0048975bd5488fed185, type: 2}
   m_sharedMaterial: {fileID: 7836884641927880348, guid: 04254657d17da0048975bd5488fed185, type: 2}
@@ -1621,6 +1714,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   FadeSpeed: 2
   fadeType: 0
+--- !u!114 &1376265835
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1376265828}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca8d974c85206b24085123e85f58b759, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  textField: {fileID: 1376265832}
+  content: {fileID: 11400000, guid: 002711cef89090745aacfa81f496ff7e, type: 2}
+  AssetName: 
+  textType: 1
+  maxCharacters: 0
 --- !u!1 &1425287737
 GameObject:
   m_ObjectHideFlags: 0
@@ -1634,8 +1744,9 @@ GameObject:
   - component: {fileID: 1425287741}
   - component: {fileID: 1425287739}
   - component: {fileID: 1425287743}
+  - component: {fileID: 1425287744}
   m_Layer: 5
-  m_Name: Texto7
+  m_Name: Intro_Text7
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1657,7 +1768,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: -33.9}
   m_SizeDelta: {x: 724.1975, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1425287739
@@ -1716,16 +1827,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '
-
-
-
-
-
-
-    and, very much like making an omelet
-
-
+  m_text: 'and, very much like making an omelet
 
 '
   m_isRightToLeft: 0
@@ -1818,6 +1920,76 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   FadeSpeed: 2
   fadeType: 0
+--- !u!114 &1425287744
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1425287737}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca8d974c85206b24085123e85f58b759, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  textField: {fileID: 1425287741}
+  content: {fileID: 11400000, guid: 6f48681452a39ad4082ad957057457ce, type: 2}
+  AssetName: 
+  textType: 1
+  maxCharacters: 0
+--- !u!1 &1569346685
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1569346687}
+  - component: {fileID: 1569346686}
+  m_Layer: 0
+  m_Name: LoacalizationSystem
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1569346686
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1569346685}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 387391e387c34394c9001674f093288e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CurrentLanguage:
+    Code: en
+    Name: English
+  LangugesList:
+  - Code: en
+    Name: English
+  - Code: es
+    Name: "Espa\xF1ol"
+  textSettings: []
+--- !u!4 &1569346687
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1569346685}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 966.1336, y: 576.6259, z: 0.3657318}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1575413872
 GameObject:
   m_ObjectHideFlags: 0
@@ -1944,8 +2116,9 @@ GameObject:
   - component: {fileID: 1597000873}
   - component: {fileID: 1597000871}
   - component: {fileID: 1597000875}
+  - component: {fileID: 1597000876}
   m_Layer: 5
-  m_Name: Texto8
+  m_Name: Intro_Text8
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1967,7 +2140,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -178.90001, y: 0}
+  m_AnchoredPosition: {x: -178.90001, y: -110.8}
   m_SizeDelta: {x: 724.1975, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1597000871
@@ -2026,7 +2199,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\n\n\n\n\n\n\n\n\n\r\n\nSO\r \n"
+  m_text: "SO\r"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 04254657d17da0048975bd5488fed185, type: 2}
   m_sharedMaterial: {fileID: 7836884641927880348, guid: 04254657d17da0048975bd5488fed185, type: 2}
@@ -2117,6 +2290,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   FadeSpeed: 2
   fadeType: 0
+--- !u!114 &1597000876
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1597000869}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca8d974c85206b24085123e85f58b759, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  textField: {fileID: 1597000873}
+  content: {fileID: 11400000, guid: 44ce80a873e05c84e9782cabfa4e4647, type: 2}
+  AssetName: 
+  textType: 1
+  maxCharacters: 0
 --- !u!1001 &1625790201
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2440,8 +2630,9 @@ GameObject:
   - component: {fileID: 1735350213}
   - component: {fileID: 1735350211}
   - component: {fileID: 1735350215}
+  - component: {fileID: 1735350216}
   m_Layer: 5
-  m_Name: Texto6
+  m_Name: Intro_Text6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2463,7 +2654,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: -7.1}
   m_SizeDelta: {x: 724.1975, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1735350211
@@ -2522,19 +2713,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '
-
-
-
-
-
-
-    It''s about regaining control
-
-
-
-
-
+  m_text: 'It''s about regaining control
 
 '
   m_isRightToLeft: 0
@@ -2627,6 +2806,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   FadeSpeed: 2
   fadeType: 0
+--- !u!114 &1735350216
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1735350209}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca8d974c85206b24085123e85f58b759, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  textField: {fileID: 1735350213}
+  content: {fileID: 11400000, guid: 95198f7c9642ff94188709d9e1caa1a1, type: 2}
+  AssetName: 
+  textType: 1
+  maxCharacters: 0
 --- !u!1 &1736627030
 GameObject:
   m_ObjectHideFlags: 0
@@ -2707,6 +2903,7 @@ GameObject:
   - component: {fileID: 1741042072}
   - component: {fileID: 1741042071}
   - component: {fileID: 1741042073}
+  - component: {fileID: 1741042074}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -2816,7 +3013,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: -0.27114868, w: 0}
+  m_margin: {x: -83.98169, y: 0, z: -82.66104, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -2844,6 +3041,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   color1: {r: 1, g: 1, b: 1, a: 0.6}
   color2: {r: 1, g: 0.078431375, b: 0.078431375, a: 1}
+--- !u!114 &1741042074
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1741042069}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca8d974c85206b24085123e85f58b759, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  textField: {fileID: 1741042071}
+  content: {fileID: 11400000, guid: 7b0ff3da3bfcee54e92a903f49d3724c, type: 2}
+  AssetName: Skip Intro
+  textType: 1
+  maxCharacters: 0
 --- !u!1 &1883193840
 GameObject:
   m_ObjectHideFlags: 0
@@ -3195,7 +3409,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1946645624
 MonoBehaviour:
@@ -3464,8 +3678,9 @@ GameObject:
   - component: {fileID: 2041255970}
   - component: {fileID: 2041255969}
   - component: {fileID: 2041255968}
+  - component: {fileID: 2041255972}
   m_Layer: 5
-  m_Name: Texto8 (3)
+  m_Name: Intro_Text11
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3487,7 +3702,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 92.499985, y: 148.6}
+  m_AnchoredPosition: {x: 92.499985, y: -104}
   m_SizeDelta: {x: 724.1975, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2041255968
@@ -3560,8 +3775,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\n\n\n\n\n\n\n\n\n\r\n\n                                 CRACKING\r \r
-    \n"
+  m_text: "CRACKING\r"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 04254657d17da0048975bd5488fed185, type: 2}
   m_sharedMaterial: {fileID: 7836884641927880348, guid: 04254657d17da0048975bd5488fed185, type: 2}
@@ -3638,6 +3852,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2041255966}
   m_CullTransparentMesh: 1
+--- !u!114 &2041255972
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2041255966}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca8d974c85206b24085123e85f58b759, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  textField: {fileID: 2041255970}
+  content: {fileID: 11400000, guid: 5b518b798932e5348b01a410bc1eac5b, type: 2}
+  AssetName: 
+  textType: 1
+  maxCharacters: 0
 --- !u!1 &2113379555
 GameObject:
   m_ObjectHideFlags: 0
@@ -3703,8 +3934,9 @@ GameObject:
   - component: {fileID: 2132544031}
   - component: {fileID: 2132544029}
   - component: {fileID: 2132544033}
+  - component: {fileID: 2132544034}
   m_Layer: 5
-  m_Name: Texto4
+  m_Name: Intro_Text4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3726,7 +3958,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 81.3}
   m_SizeDelta: {x: 724.1975, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2132544029
@@ -3785,7 +4017,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\n  \r\n\n\n\n\n  \r\nthe public ear\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  m_text: the public ear
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 04254657d17da0048975bd5488fed185, type: 2}
   m_sharedMaterial: {fileID: 7836884641927880348, guid: 04254657d17da0048975bd5488fed185, type: 2}
@@ -3876,6 +4108,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   FadeSpeed: 2
   fadeType: 0
+--- !u!114 &2132544034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2132544027}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca8d974c85206b24085123e85f58b759, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  textField: {fileID: 2132544031}
+  content: {fileID: 11400000, guid: 56ef804965d31d04d9930971c0354677, type: 2}
+  AssetName: 
+  textType: 1
+  maxCharacters: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -3889,3 +4138,4 @@ SceneRoots:
   - {fileID: 1640135804}
   - {fileID: 1156116365}
   - {fileID: 1981322233}
+  - {fileID: 1569346687}

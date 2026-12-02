@@ -230,13 +230,15 @@ public class CallType : ContentType, IStateComparable, IReseteableScriptableObje
         yield return new LocalizationEntry(
             "Dialogue",
             nameof(Dialogue),
-            Dialogue
+            Dialogue,
+            1600
         );
 
         yield return new LocalizationEntry(
             "Iterrupted Dialogue",
             nameof(IterruptedDialogue),
-            IterruptedDialogue
+            IterruptedDialogue,
+            1600
         );
     }
 }

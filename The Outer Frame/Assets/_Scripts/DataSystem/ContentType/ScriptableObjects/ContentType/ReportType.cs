@@ -32,7 +32,10 @@ public class ReportType : ContentType, IStateComparable, IReseteableScriptableOb
 
     public StateEnum GetState() { return state; }
     public StateEnum GetAction() { return Action; }
-    public override string GetText() { return Text; }
+    public override string GetText() 
+        {
+            return LocalizeSystem.Instance.GetLocalizedText(ID.ToString(), "text", Text);
+        }
 
     public override string GetTextSecundary(){ return TextForRepetition;}
     public string GetTextForRepetition() { return TextForRepetition; }
@@ -181,19 +184,22 @@ public class ReportType : ContentType, IStateComparable, IReseteableScriptableOb
         yield return new LocalizationEntry(
            "text",
            nameof(Text),
-           Text
+           Text,
+           645 //with 2 photos
        );
 
         yield return new LocalizationEntry(
             "text_for_repetition",
             nameof(TextForRepetition),
-            TextForRepetition
+            TextForRepetition,
+            645
         );
 
         yield return new LocalizationEntry(
             "custom_status",
             nameof(CustomStatus),
-            CustomStatus
+            CustomStatus,
+            20
         );
 
         foreach(PhotoInfo info in Photos)
@@ -201,7 +207,8 @@ public class ReportType : ContentType, IStateComparable, IReseteableScriptableOb
             yield return new LocalizationEntry(
              $"photo_text_{info.id}",
             nameof(info.text),
-            info.text
+            info.text,
+            50
         );
         }
     }
