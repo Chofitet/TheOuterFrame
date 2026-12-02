@@ -206,25 +206,29 @@ public class TVScheduledNewType : ContentType, INewType, IReseteableScriptableOb
         yield return new LocalizationEntry(
             "Headline",
             nameof(headline),
-            headline
+            headline,
+            33
         );
 
         yield return new LocalizationEntry(
             "Headline Two Lines",
             nameof(headlineTwoLines),
-            headlineTwoLines
+            headlineTwoLines,
+            78
         );
 
         yield return new LocalizationEntry(
             "Text",
             nameof(text),
-            text
+            text,
+            215
         );
 
         yield return new LocalizationEntry(
             "Custom Aclaration Alert",
             nameof(CustomAclarationAlert),
-            CustomAclarationAlert
+            CustomAclarationAlert,
+            73
         );
     }
 

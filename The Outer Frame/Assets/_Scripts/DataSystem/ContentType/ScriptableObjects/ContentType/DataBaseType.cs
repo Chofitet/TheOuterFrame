@@ -73,10 +73,6 @@ public class DataBaseType : ContentType,  IReseteableScriptableObject, ILocaliza
     public WordData GetAccessWord() { return AccessWord; }
     override public string GetText() 
         {
-            if(GetLocalizedText("Text","es") != null)
-            {
-                return GetLocalizedText("Text", "es");
-            }
             return text; 
         }
     public override string GetTextSecundary(){ return text; }
@@ -195,7 +191,8 @@ public class DataBaseType : ContentType,  IReseteableScriptableObject, ILocaliza
         yield return new LocalizationEntry(
            "text",
            nameof(text),
-           text
+           text,
+           1000000
        );
 
         Dictionary<int, string> fields = GetDataFieldsInfo();
@@ -205,7 +202,8 @@ public class DataBaseType : ContentType,  IReseteableScriptableObject, ILocaliza
             yield return new LocalizationEntry(
                  $"db_{field.Key}",
                  field.Key.ToString(),
-                 field.Value
+                 field.Value,
+                 19
              );
         }
 

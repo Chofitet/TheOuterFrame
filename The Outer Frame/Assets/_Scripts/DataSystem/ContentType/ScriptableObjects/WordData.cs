@@ -803,7 +803,8 @@ public class WordData : DataType, IReseteableScriptableObject, ILocalizable
         yield return new LocalizationEntry(
             "word_name",
             nameof(wordName),
-            wordName
+            wordName,
+            25
         );
 
         foreach(string findableAs in FindableAs)
@@ -811,29 +812,35 @@ public class WordData : DataType, IReseteableScriptableObject, ILocalizable
             yield return new LocalizationEntry(
             "findable_as",
             nameof(FindableAs),
-            findableAs
+            findableAs,
+            60
         );
         }
 
         yield return new LocalizationEntry(
             "form_name_version",
             nameof(FormNameVersion),
-            FormNameVersion
+            FormNameVersion,
+            25
         );
         yield return new LocalizationEntry(
             "data_base_name_version",
             nameof(DatabaseNameVersion),
-            DatabaseNameVersion
+            DatabaseNameVersion,
+            25
         );
         yield return new LocalizationEntry(
             "progressor_base_name_version",
             nameof(ProgressorNameVersion),
-            ProgressorNameVersion
+            ProgressorNameVersion,
+            25
         );
         yield return new LocalizationEntry(
             "ap_inform_location",
             nameof(ApInformLocation),
-            ApInformLocation
+            ApInformLocation,
+            24
+
         );
     }
 

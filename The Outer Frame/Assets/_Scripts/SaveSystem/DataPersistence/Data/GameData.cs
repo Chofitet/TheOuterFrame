@@ -10,6 +10,7 @@ public class GameData
     public bool isInTutorial;
     public bool ContingencyContinue;
     public List<string> LastMemberWordsID;
+    public string Language;
 
     public float MusicVolume;
     public float SoundVolume;
@@ -22,6 +23,7 @@ public class GameData
         ContingencyContinue = false;
         MusicVolume = 1;
         SoundVolume = 0;
-    }
+        Language = "en";
+}
 
 }

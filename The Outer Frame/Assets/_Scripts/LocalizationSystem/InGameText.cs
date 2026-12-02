@@ -1,3 +1,4 @@
+using DocumentFormat.OpenXml.Wordprocessing;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -8,9 +9,23 @@ public class InGameText : ContentType
     [SerializeField, TextArea(3, 10)]
     private string text;
 
+    [SerializeField]
+    private InGameTextType inGameTextType;
+
+    [SerializeField, Min(0)]
+    private int maxCharacters = 0;
+
     public override string GetText() => text;
 
     public override string GetTextSecundary() => string.Empty;
+
+    public int GetCharacterLimit() { return maxCharacters; }
+    public InGameTextType GetInGameTextType() { return inGameTextType; }
+
+    public void SetTextType(InGameTextType textType)
+    {
+        inGameTextType = textType;
+    }
 
     public void SetText(string newText)
     {
@@ -22,12 +37,21 @@ public class InGameText : ContentType
             MarkDirty();
     }
 
+    public void SetLocalizationSettings(
+    InGameTextType newType,
+    int newMaxCharacters)
+    {
+        inGameTextType = newType;
+        maxCharacters = newMaxCharacters;
+    }
+
     public override IEnumerable<LocalizationEntry> GetLocalizationEntries()
     {
         yield return new LocalizationEntry(
            "text",
            nameof(text),
-           text
+           text,
+           maxCharacters
        );
     }
     }

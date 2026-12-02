@@ -5,9 +5,19 @@ using System.Text;
 using UnityEditor;
 using UnityEngine;
 using ClosedXML.Excel;
+using System.Linq;
 
 public static class LocalizationExporter
 {
+    private static InGameTextSettings InGameTextSettings;
+
+    private static void LoadLocalizationSettings()
+    {
+        InGameTextSettings = AssetDatabase.LoadAssetAtPath<InGameTextSettings>(
+            "Assets/_Scripts/LocalizationSystem/InGameTextSettings.asset"
+        );
+    }
+
     private static readonly Dictionary<Type, string> SheetNames =
         new Dictionary<Type, string>()
         {
@@ -18,9 +28,22 @@ public static class LocalizationExporter
             { typeof(TVNewType), "ReaciveNews" },
             { typeof(TVRandomNewType), "Random News" },
             { typeof(TVScheduledNewType), "Scheduled News" },
-             { typeof(InGameText), "InGameText" },
             { typeof(StateEnum), "Actions" }
         };
+
+    private static readonly Dictionary<InGameTextType, string> InGameTextSheetNames = new()
+{
+    { InGameTextType.noType, "InGameText" },
+    { InGameTextType.UI, "UI" },
+    { InGameTextType.PC_UI, "PC UI" },
+    { InGameTextType.Ideas, "Ideas" },
+    { InGameTextType.BoardPostit, "Board Postits" },
+    { InGameTextType.BoardPhoto, "Board Photos" },
+    { InGameTextType.WirePhone_UI, "WirePhoneUI" },
+    { InGameTextType.TutorialPostit, "Tutorial Postits" }
+};
+
+
 
     [MenuItem("Tools/Localization/Export Excel")]
     public static void Export()
@@ -28,14 +51,18 @@ public static class LocalizationExporter
         string path = EditorUtility.SaveFilePanel(
             "Export Localization",
             "",
-            "TOF_Localization.xlsx",
-            "xlsx"
+            "TOF_Localization.xlsm",
+            "xlsm"
         );
+
+        LoadLocalizationSettings();
 
         if (string.IsNullOrEmpty(path))
             return;
 
-        using (var workbook = new XLWorkbook())
+        using (var workbook = File.Exists(path)
+            ? new XLWorkbook(path)
+            : new XLWorkbook())
         {
             HashSet<string> uniqueTexts = new HashSet<string>();
 
@@ -45,12 +72,18 @@ public static class LocalizationExporter
             Dictionary<string, IXLWorksheet> worksheets =
                 new Dictionary<string, IXLWorksheet>();
 
+            // Guarda las filas existentes identificadas por ContentID + Key.
+            Dictionary<string, Dictionary<string, int>> existingRows =
+                new Dictionary<string, Dictionary<string, int>>();
+
+            // Próxima fila disponible por sheet.
             Dictionary<string, int> nextRows =
                 new Dictionary<string, int>();
 
             string[] assets = AssetDatabase.FindAssets("t:ScriptableObject");
 
             int exportedEntries = 0;
+            int addedEntries = 0;
             int skippedAssets = 0;
 
             foreach (string guid in assets)
@@ -64,10 +97,27 @@ public static class LocalizationExporter
                     !(asset is ILocalizable localizable))
                     continue;
 
-                Type assetType = asset.GetType();
+                string sheetName;
 
-                if (!SheetNames.TryGetValue(assetType, out string sheetName))
-                    continue;
+                if (asset is InGameText inGameText)
+                {
+                    if (!InGameTextSheetNames.TryGetValue(
+                        inGameText.GetInGameTextType(), out sheetName))
+                    {
+                        Debug.LogWarning(
+                            $"No sheet configured for InGameText type: {inGameText.GetInGameTextType()} ({asset.name})");
+
+                        skippedAssets++;
+                        continue;
+                    }
+                }
+                else
+                {
+                    Type assetType = asset.GetType();
+
+                    if (!SheetNames.TryGetValue(assetType, out sheetName))
+                        continue;
+                }
 
                 Guid contentID;
 
@@ -89,47 +139,50 @@ public static class LocalizationExporter
                     continue;
                 }
 
+                // Inicializamos la sheet si todavía no la procesamos.
+                if (!worksheets.ContainsKey(sheetName))
+                {
+                    IXLWorksheet worksheet;
+
+                    if (workbook.Worksheets.Contains(sheetName))
+                    {
+                        worksheet = workbook.Worksheet(sheetName);
+                    }
+                    else
+                    {
+                        worksheet = workbook.Worksheets.Add(sheetName);
+                    }
+
+                    SetupSheet(worksheet);
+
+                    worksheets.Add(sheetName, worksheet);
+
+                    existingRows.Add(
+                        sheetName,
+                        GetExistingRows(worksheet)
+                    );
+
+                    nextRows.Add(
+                        sheetName,
+                        (worksheet.LastRowUsed()?.RowNumber() ?? 1) + 1
+                    );
+                }
+
                 foreach (LocalizationEntry entry in localizable.GetLocalizationEntries())
                 {
                     if (string.IsNullOrWhiteSpace(entry.English))
                         continue;
 
-                    // Create the sheet only when it has something to export.
-                    if (!worksheets.ContainsKey(sheetName))
-                    {
-                        IXLWorksheet sheet = workbook.Worksheets.Add(sheetName);
-
-                        sheet.Cell(1, 1).Value = "ContentID";
-                        sheet.Cell(1, 2).Value = "Words";
-                        sheet.Cell(1, 3).Value = "Unique Words";
-                        sheet.Cell(1, 4).Value = "FileName";
-                        sheet.Cell(1, 5).Value = "Key";
-                        sheet.Cell(1, 6).Value = "English";
-                        sheet.Cell(1, 7).Value = "Spanish";
-
-                        sheet.Row(1).Style.Font.Bold = true;
-                        sheet.SheetView.FreezeRows(1);
-
-                        sheet.Column(1).Width = 38;
-                        sheet.Column(2).Width = 25;
-                        sheet.Column(3).Width = 25;
-                        sheet.Column(4).Width = 80;
-                        sheet.Column(4).Style.Alignment.WrapText = true;
-                        sheet.Column(5).Width = 12;
-
-                        worksheets.Add(sheetName, sheet);
-                        nextRows.Add(sheetName, 2);
-                    }
-
                     IXLWorksheet worksheet = worksheets[sheetName];
-                    int row = nextRows[sheetName];
 
-                    worksheet.Cell(row, 1).Value = contentID.ToString();
+                    string entryID = GetEntryID(
+                        contentID.ToString(),
+                        entry.Key
+                    );
 
                     int wordCount = CountWords(entry.English);
                     totalWords += wordCount;
 
-                    // Normalizamos saltos de línea para evitar diferencias innecesarias.
                     string normalizedText = entry.English.Trim()
                         .Replace("\r\n", "\n")
                         .Replace("\r", "\n");
@@ -142,16 +195,33 @@ public static class LocalizationExporter
                         uniqueWords += wordCount;
                     }
 
-                    worksheet.Cell(row, 2).Value = wordCount;
-                    worksheet.Cell(row, 3).Value = uniqueWordCount;
+                    int row;
 
+                    // Si ya existe, reutilizamos esa fila.
+                    if (existingRows[sheetName].TryGetValue(entryID, out row))
+                    {
+                        // No modificamos la columna Spanish.
+                    }
+                    else
+                    {
+                        // Si es nueva, agregamos una fila al final.
+                        row = nextRows[sheetName]++;
+                        existingRows[sheetName].Add(entryID, row);
+                        addedEntries++;
+                    }
 
-                    worksheet.Cell(row, 4).Value = asset.name;
-                    worksheet.Cell(row, 5).Value = entry.Key;
-                    worksheet.Cell(row, 6).Value = entry.English;
+                    // Actualizamos solamente las columnas exportadas desde Unity.
+                    worksheet.Cell(row, 1).Value = contentID.ToString();
 
+                    worksheet.Cell(row, 2).Value = asset.name;
+                    worksheet.Cell(row, 3).Value = entry.Key;
+                    int charactersLimit = GetCharactersLimit(entry, asset);
+                    worksheet.Cell(row, 4).Value = charactersLimit;
+                    worksheet.Cell(row, 5).Value = entry.English;
 
-                    nextRows[sheetName] = row + 1;
+                    //worksheet.Cell(row, 6).Value = wordCount;
+                    //worksheet.Cell(row, 7).Value = uniqueWordCount;
+
                     exportedEntries++;
                 }
             }
@@ -162,13 +232,84 @@ public static class LocalizationExporter
                 return;
             }
 
-            workbook.SaveAs(path);
+            if (File.Exists(path))
+                workbook.Save();
+            else
+                workbook.SaveAs(path);
 
             Debug.Log(
-                $"Localization exported! Entries: {exportedEntries}. " +
-                $"Skipped assets: {skippedAssets}."
+                $"Localization synchronized! " +
+                $"Entries: {exportedEntries}. " +
+                $"New entries: {addedEntries}. " +
+                $"Skipped assets: {skippedAssets}. " +
+                $"Total words: {totalWords}. " +
+                $"Unique words: {uniqueWords}."
             );
         }
+    }
+
+    private static void SetupSheet(IXLWorksheet worksheet)
+    {
+        // Agregamos headers solamente si la hoja está vacía.
+        if (worksheet.LastRowUsed() == null)
+        {
+            worksheet.Cell(1, 1).Value = "ContentID";
+            worksheet.Cell(1, 2).Value = "FileName";
+            worksheet.Cell(1, 3).Value = "Key";
+            worksheet.Cell(1, 4).Value = "CharacterLimit";
+            worksheet.Cell(1, 5).Value = "English";
+            worksheet.Cell(1, 6).Value = "Spanish";
+
+            // Add Languages
+
+            // worksheet.Cell(1, 2).Value = "Words";
+            // worksheet.Cell(1, 3).Value = "Unique Words";
+
+            worksheet.Row(1).Style.Font.Bold = true;
+            worksheet.SheetView.FreezeRows(1);
+
+            worksheet.Column(1).Width = 38;
+            worksheet.Column(2).Width = 20;
+            worksheet.Column(3).Width = 20;
+            worksheet.Column(4).Width = 7;
+            worksheet.Column(5).Width = 40;
+            worksheet.Column(6).Width = 40;
+
+            worksheet.Column(5).Style.Alignment.WrapText = true;
+            worksheet.Column(6).Style.Alignment.WrapText = true;
+        }
+    }
+
+    private static Dictionary<string, int> GetExistingRows(
+        IXLWorksheet worksheet)
+    {
+        Dictionary<string, int> rows = new Dictionary<string, int>();
+
+        if (worksheet.LastRowUsed() == null)
+            return rows;
+
+        foreach (IXLRow row in worksheet.RowsUsed().Skip(1))
+        {
+            string contentID = row.Cell(1).GetString().Trim();
+            string key = row.Cell(5).GetString().Trim();
+
+            if (string.IsNullOrEmpty(contentID) ||
+                string.IsNullOrEmpty(key))
+                continue;
+
+            string entryID = GetEntryID(contentID, key);
+
+            // Evitamos duplicados en el índice.
+            if (!rows.ContainsKey(entryID))
+                rows.Add(entryID, row.RowNumber());
+        }
+
+        return rows;
+    }
+
+    private static string GetEntryID(string contentID, string key)
+    {
+        return contentID + "|" + key;
     }
 
     private static int CountWords(string text)
@@ -213,6 +354,19 @@ public static class LocalizationExporter
             .Replace("\r", "\\r")
             .Replace("\n", "\\n")
             .Replace("\t", "\\t");
+    }
+
+    private static int GetCharactersLimit(
+    LocalizationEntry entry,
+    ScriptableObject asset)
+    {
+        if (!(asset is InGameText inGameText))
+            return entry.CharactersLimit;
+
+        if (inGameText.GetCharacterLimit() > 0)
+            return inGameText.GetCharacterLimit();
+
+        return InGameTextSettings.GetMaxCharacters(inGameText.GetInGameTextType());
     }
 }
 
