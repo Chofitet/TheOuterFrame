@@ -8,32 +8,19 @@ public class LocalizationEntry
     public string PropertyPath;
     public string English;
     public int WordsCount;
-    public LocalizationEntry(string key, string propertyPath, string english)
+    public int CharactersLimit;
+    public LocalizationEntry(string key, string propertyPath, string english, int charactersLimit)
     {
         Key = key;
         PropertyPath = propertyPath;
         English = english;
+        CharactersLimit = charactersLimit;
     }
-}
-
-[System.Serializable]
-public class LocalizedText
-{
-    public string key;
-    public string language;
-    [TextArea] public string value;
-}
-
-public static class LocalizationSettings
-{
-    public const string CurrentLanguage = "es";
 }
 
 public interface ILocalizable
 {
     IEnumerable<LocalizationEntry> GetLocalizationEntries();
 
-    string GetLocalizedText(string key, string language);
-    void SetLocalizedText(string key, string language, string value);
 
 }

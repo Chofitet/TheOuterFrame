@@ -137,19 +137,22 @@ public class TVRandomNewType : ContentType, INewType, IReseteableScriptableObjec
         yield return new LocalizationEntry(
             "Headline",
             nameof(headline),
-            headline
+            headline,
+            33
         );
 
         yield return new LocalizationEntry(
             "Headline Two Lines",
             nameof(headlineTwoLines),
-            headlineTwoLines
+            headlineTwoLines,
+            78
         );
 
         yield return new LocalizationEntry(
             "Text",
             nameof(text),
-            text
+            text,
+            215
         );
 
     }

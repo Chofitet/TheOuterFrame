@@ -8,7 +8,8 @@ public class SettingsManager : MonoBehaviour
 {
     void Start()
     {
-        SetResolutionDrowDown();
+        SetResolutionDropDown();
+        SetLanguagesDropDown();
 
         IsFullScreen = Screen.fullScreen;
         FullScreenToggle.isOn = IsFullScreen;
@@ -66,7 +67,7 @@ public class SettingsManager : MonoBehaviour
     int SelectedResolution;
     List<Resolution> SelectedResolutionList = new List<Resolution>();
 
-    void SetResolutionDrowDown()
+    void SetResolutionDropDown()
     {
         IsFullScreen = true;
         AllResolutions = Screen.resolutions;
@@ -86,7 +87,7 @@ public class SettingsManager : MonoBehaviour
                 SelectedResolutionList.Add(res);
             }
 
-            if(res.width == Screen.currentResolution.width  && res.height == Screen.currentResolution.height)
+            if (res.width == Screen.currentResolution.width && res.height == Screen.currentResolution.height)
             {
                 currectResIndex = index;
             }
@@ -118,5 +119,43 @@ public class SettingsManager : MonoBehaviour
             SelectedResolutionList[SelectedResolution].height,
             IsFullScreen
         );
+    }
+
+    ///------------------------ Language ------------------------------------///
+
+    [SerializeField] TMP_Dropdown LanguageDropDown;
+    int SelectedLanguage;
+    void SetLanguagesDropDown()
+    {
+        List<string> LanguageStringList = new List<string>();
+
+        int currectLanguageIndex = 0;
+        int index = 0;
+        string newLanguage;
+
+        foreach (LanguageData language in LocalizeSystem.Instance.LangugesList)
+        {
+            newLanguage = language.Name;
+
+            if (!LanguageStringList.Contains(newLanguage))
+            {
+                LanguageStringList.Add(newLanguage);
+            }
+
+            index++;
+        }
+        LanguageDropDown.AddOptions(LanguageStringList);
+        LanguageDropDown.value = currectLanguageIndex;
+        LanguageDropDown.RefreshShownValue();
+    }
+
+    public void SetLanguage()
+    {
+        SelectedLanguage = LanguageDropDown.value;
+        LanguageDropDown.RefreshShownValue();
+
+        string languageName = LanguageDropDown.options[LanguageDropDown.value].text;
+
+        LocalizeSystem.Instance.SetLanguageByName(languageName);
     }
 }

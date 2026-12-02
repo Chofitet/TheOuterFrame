@@ -173,44 +173,53 @@ public class StateEnum : DataType, IReseteableScriptableObject, ILocalizable
         InactiveConditionals = list;
     }
 
+    //revisar
     public IEnumerable<LocalizationEntry> GetLocalizationEntries()
     {
         yield return new LocalizationEntry(
           "infinitive_verb",
           nameof(InfinitiveVerb),
-          InfinitiveVerb
+          InfinitiveVerb,
+          IdeaWordData? 77 : 13 // idea vs AP action
+
       );
 
         yield return new LocalizationEntry(
          "actioning",
          nameof(Actioning),
-         Actioning
+         Actioning,
+         79
      );
         yield return new LocalizationEntry(
          "actioned",
          nameof(Actioned),
-         Actioned
+         Actioned,
+         79
      );
         yield return new LocalizationEntry(
          "observation",
          nameof(observationtxt),
-         observationtxt
+         observationtxt,
+         20
      );
 
         yield return new LocalizationEntry(
          "idea_verb",
          nameof(IdeaVerb),
-         IdeaVerb
+         IdeaVerb,
+         52
      );
         yield return new LocalizationEntry(
          "idea_infinitive_verb",
          nameof(IdeaInfinitiveVerb),
-         IdeaInfinitiveVerb
+         IdeaInfinitiveVerb,
+         52
      );
         yield return new LocalizationEntry(
          "idea_word",
          nameof(IdeaWord),
-         IdeaWord
+         IdeaWord,
+         52
      );
 
     }
