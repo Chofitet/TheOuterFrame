@@ -291,7 +291,7 @@ public static class LocalizationExporter
         foreach (IXLRow row in worksheet.RowsUsed().Skip(1))
         {
             string contentID = row.Cell(1).GetString().Trim();
-            string key = row.Cell(5).GetString().Trim();
+            string key = row.Cell(3).GetString().Trim();
 
             if (string.IsNullOrEmpty(contentID) ||
                 string.IsNullOrEmpty(key))

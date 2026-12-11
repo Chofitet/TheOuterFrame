@@ -28,17 +28,20 @@ public class PCController : MonoBehaviour
     [SerializeField] WordData Vessel;
     [SerializeField] WordData A15;
 
+    HardcodedTextReference TextList;
+
     WordData _LastSearchedWord;
     WordData word;
     bool isInPCView;
 
     private void Start()
     {
+        TextList = GetComponent<HardcodedTextReference>();
         ActualSearchBar = initSearchBar;
         foreach (GameObject g in PanelsAppearsOnSearch) g.SetActive(false);
         OnSetSearchBarState?.Invoke(this, false);
         ActualSearchBar.ResertBar(this,null);
-        ActualSearchBar.SetWaitingSearchBarText("  Search for...");
+        ActualSearchBar.SetWaitingSearchBarText(TextList.GetHardcodedTextByIndex(1));
         LastWindow = OnWikiWindow;
     }
 
@@ -106,7 +109,6 @@ public class PCController : MonoBehaviour
     public void StartUpdatingScreen(Component sender, object obj)
     {
         isPCUpdating = true;
-        Debug.Log($"isPCUpdating: {isPCUpdating}");
     }
 
     public void UpdateDataBase(Component sender, object obj)
@@ -114,7 +116,6 @@ public class PCController : MonoBehaviour
         word = (WordData)obj;
         UpdateWK(word, false);
         isPCUpdating = false;
-        Debug.Log($"isPCUpdating: {isPCUpdating}");
     }
 
 
@@ -287,11 +288,11 @@ public class PCController : MonoBehaviour
 
         if (LastWindow == OnWikiWindow)
         {
-            ActualSearchBar.SetWaitingSearchBarText("  Search for...");
+            ActualSearchBar.SetWaitingSearchBarText(TextList.GetHardcodedTextByIndex(1));
         }
         else
         {
-            ActualSearchBar.SetWaitingSearchBarText("  Filter by...");
+            ActualSearchBar.SetWaitingSearchBarText(TextList.GetHardcodedTextByIndex(2));
         }
 
         ActualSearchBar.ResertBar(this,null);

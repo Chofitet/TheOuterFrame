@@ -8,6 +8,14 @@ public class LocalizedTextComponentList : MonoBehaviour
     [SerializeField] private HardcodedTextReference reference;
     [SerializeField] private List<InGameText> contents = new();
 
+    [SerializeField] private InGameTextType textType;
+
+    [SerializeField, Min(0)]
+    private int maxCharacters;
+
+    public InGameTextType TextType => textType;
+    public int MaxCharacters => maxCharacters;
+
     public HardcodedTextReference Reference => reference;
     public List<InGameText> Contents => contents;
 
@@ -16,25 +24,72 @@ public class LocalizedTextComponentList : MonoBehaviour
         reference = GetComponent<HardcodedTextReference>();
     }
 
-    public void AssignContent(int index, InGameText content)
+    public InGameText GetContentByID(string localizationID)
     {
-        while (contents.Count <= index)
-            contents.Add(null);
+        if (string.IsNullOrEmpty(localizationID))
+            return null;
 
-        contents[index] = content;
+        InGameText result = null;
+
+        foreach (InGameText content in contents)
+        {
+            if (content == null || content.ID.ToString() != localizationID)
+                continue;
+
+            if (result != null)
+            {
+                Debug.LogError(
+                    $"Duplicate Localization ID '{localizationID}' in {name}.",
+                    this);
+
+                return null;
+            }
+
+            result = content;
+        }
+
+        return result;
     }
 
-    public string GetTextByIndex(int index = 1)
+    public bool AssignContent(InGameText content)
     {
-        index--;
+        if (content == null)
+            return false;
 
-        if (index < 0 || reference == null ||
-            index >= reference.GetHardcodedTexts().Count)
-            return string.Empty;
+        // Eliminar referencias vacías o Missing.
+        contents.RemoveAll(item => item == null);
 
-        if (index < contents.Count && contents[index] != null)
-            return contents[index].GetText();
+        string localizationID = content.ID.ToString();
 
-        return reference.GetHardcodedTextByIndex(index + 1);
+        InGameText existing = GetContentByID(localizationID);
+
+        if (existing != null)
+        {
+            if (existing == content)
+                return true;
+
+            Debug.LogError(
+                $"Another InGameText already uses ID '{localizationID}' in {name}.",
+                this);
+
+            return false;
+        }
+
+        contents.Add(content);
+
+        return true;
+    }
+
+    public InGameTextType GetTextType() { return textType; }
+
+    private void OnValidate()
+    {
+        foreach (InGameText content in contents)
+        {
+            if (content == null)
+                continue;
+
+            content.SetLocalizationSettings(textType, maxCharacters);
+        }
     }
 }

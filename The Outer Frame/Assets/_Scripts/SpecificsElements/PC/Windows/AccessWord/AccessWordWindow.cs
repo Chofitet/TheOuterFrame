@@ -23,11 +23,13 @@ public class AccessWordWindow : MonoBehaviour
     private bool isInPCView;
     bool isUnlockingPage;
 
+    HardcodedTextReference TextList;
     TypingAnimText textAnim;
     bool isWaitingAWord;
     private void Start()
     {
         textAnim = SearchBar.GetComponent<TypingAnimText>();
+        TextList = GetComponent<HardcodedTextReference>();
     }
 
     //OnWordAccessScreen
@@ -90,7 +92,7 @@ public class AccessWordWindow : MonoBehaviour
                 Invoke("UnlockPage", 2f);
                 isUnlockingPage = true;
                 SearchBarGameObject.color = new Color(SearchBarGameObject.color.r, SearchBarGameObject.color.g, SearchBarGameObject.color.b, 0.5f);
-                SearchBar.text = "ACCESS GRANTED";
+                SearchBar.text = TextList.GetHardcodedTextByIndex(1);
                 SearchButton.GetComponent<Image>().color = Color.green; 
                 OnAccessWiki?.Invoke(this, null);
                 BlockImage.sprite = Unlocked;
@@ -100,7 +102,7 @@ public class AccessWordWindow : MonoBehaviour
             else
             {
                 FailButton.SetActive(true);
-                SearchBar.text = "ACCESS DENIED";
+                SearchBar.text = TextList.GetHardcodedTextByIndex(2);
                 SearchBarGameObject.color = new Color(SearchBarGameObject.color.r, SearchBarGameObject.color.g, SearchBarGameObject.color.b, 0.5f);
                 SearchButton.interactable = false;
                 Invoke("startVerticalBarAnim", 2);

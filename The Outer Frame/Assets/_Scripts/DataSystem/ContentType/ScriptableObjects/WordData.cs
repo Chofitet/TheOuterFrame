@@ -844,15 +844,6 @@ public class WordData : DataType, IReseteableScriptableObject, ILocalizable
         );
     }
 
-    public string GetLocalizedText(string key, string language)
-    {
-        throw new NotImplementedException();
-    }
-
-    public void SetLocalizedText(string key, string language, string value)
-    {
-        throw new NotImplementedException();
-    }
 }
 
 

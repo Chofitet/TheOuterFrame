@@ -16,6 +16,12 @@ public class UpdateWindowController : MonoBehaviour
     Coroutine AwaitToCloseCoroutine;
     bool isDeleting;
     bool DeletingOnce;
+    HardcodedTextReference TextList;
+
+    private void Start()
+    {
+        TextList = GetComponent<HardcodedTextReference>();
+    }
     public void UpdatePC(Component sender, object obj)
     {
         if (DeletingOnce) return;
@@ -29,7 +35,7 @@ public class UpdateWindowController : MonoBehaviour
 
         bool isAReport = sender.gameObject.GetComponent<IndividualReportController>() != null ? true : false;
 
-        PaperType.text = isAReport ? "REPORT TO:" : "TRANSCRIPTION TO:";
+        PaperType.text = isAReport ? TextList.GetHardcodedTextByIndex(1) : TextList.GetHardcodedTextByIndex(2);
 
         if(AwaitToCloseCoroutine != null) StopCoroutine(AwaitToCloseCoroutine);
 

@@ -40,7 +40,7 @@ public class LogEntryController : MonoBehaviour
 
 
         TimeData actualTime = TimeManager.timeManager.GetTime();
-        DateTxt.text = $"OCT 30. {actualTime.Hour:00}:{actualTime.Minute:00}"; 
+        DateTxt.text = $"{actualTime.Hour:00}:{actualTime.Minute:00}"; //OCT 30. 
     }
 
     public void EnableReport()

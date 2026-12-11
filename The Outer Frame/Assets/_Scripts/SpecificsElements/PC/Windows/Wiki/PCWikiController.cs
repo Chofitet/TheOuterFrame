@@ -19,8 +19,8 @@ public class PCWikiController : MonoBehaviour
     [SerializeField] GameEvent OnPresAutomaticGooIdentificatorBTN;
     List<GameObject> FIeldsInWikiInfo = new List<GameObject>();
     [SerializeField] GameObject LoadScreen;
-    [SerializeField] GameObject SearchMagnifier;
     [SerializeField] GameObject VerticalScroll;
+    [SerializeField] GameObject NothingSearchedText;
     DataBaseType input;
     bool once;
 
@@ -47,8 +47,8 @@ public class PCWikiController : MonoBehaviour
     {
         if (_wordData == null)
         {
-            WikiData.text = "- YOU SEARCH NOTHING, YOU GET NOTHING -\r\n\r\n\r\n\r\n> ENTER TASK RELATED TERM.\r\n\r\n> THEN\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0IT.\r\n\r\nIT'S A NEW NOVELTY CONCEPT.";
-            SearchMagnifier.SetActive(true);
+            WikiData.text = ""; //- YOU SEARCH NOTHING, YOU GET NOTHING -\r\n\r\n\r\n\r\n> ENTER TASK RELATED TERM.\r\n\r\n> THEN\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0IT.\r\n\r\nIT'S A NEW NOVELTY CONCEPT.
+            NothingSearchedText.SetActive(true);
             FindableWordsManager.FWM.InstanciateFindableWord(WikiData, FindableBtnType.FindableBTN, FindableComesFrom.PC);
 
             HyperlinksManager.HLM.InstanciateHyperLink(WikiData, FindableBtnType.HyperLink);
@@ -60,7 +60,7 @@ public class PCWikiController : MonoBehaviour
             return;
         }
         WordData wordData = (WordData)_wordData;
-        SearchMagnifier.SetActive(false);
+        NothingSearchedText.SetActive(false);
         input = WordsManager.WM.RequestBDWikiData(wordData);
         if(isInPCView) input.SetWasSearched();
 

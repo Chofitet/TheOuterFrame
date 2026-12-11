@@ -157,11 +157,10 @@ public static class LocalizedTextComponentEditor
     // SINGLE TEXT
     // =====================================
 
-    private static bool ProcessSingleText(
-        LocalizedTextComponent component,
-        ref int created,
-        ref int updated,
-        ref int unchanged)
+    private static bool ProcessSingleText(LocalizedTextComponent component,
+    ref int created,
+    ref int updated,
+    ref int unchanged)
     {
         if (component == null || component.TextField == null)
             return false;
@@ -174,12 +173,16 @@ public static class LocalizedTextComponentEditor
         InGameText content;
 
         bool changed = GetOrCreateContent(
-         tmp.text,
-         component.Content,
-         component.GetAssetName(),
-         component.GetTextType(),
-         out content
-     );
+            tmp.text,
+            component.Content,
+            component.GetAssetName(),
+            component.GetTextType(),
+            component.LocalizationID,
+            out content
+        );
+
+        if (content == null)
+            return false;
 
         if (component.Content != content)
         {
@@ -198,43 +201,115 @@ public static class LocalizedTextComponentEditor
     // TEXT LIST
     // =====================================
 
-    private static bool ProcessTextList(
-        LocalizedTextComponentList component,
-        ref int created,
-        ref int updated,
-        ref int unchanged)
+    private static bool ProcessTextList(LocalizedTextComponentList component,
+    ref int created,
+    ref int updated,
+    ref int unchanged)
     {
         if (component == null || component.Reference == null)
             return false;
 
-        List<string> texts = component.Reference.GetHardcodedTexts();
+        List<HardcodedTextEntry> entries =
+            component.Reference.GetHardcodedTexts();
 
         bool changed = false;
 
-        for (int i = 0; i < texts.Count; i++)
-        {
-            string text = texts[i];
+        // 1. Comprobar que Contents no tenga IDs duplicados.
+        Dictionary<string, InGameText> contentsByID = new();
 
-            if (string.IsNullOrWhiteSpace(text))
+        foreach (InGameText content in component.Contents)
+        {
+            if (content == null)
                 continue;
 
-            InGameText existing = i < component.Contents.Count
-                ? component.Contents[i]
-                : null;
+            string id = content.ID.ToString();
+
+            if (contentsByID.ContainsKey(id))
+            {
+                Debug.LogError(
+                    $"Duplicate Localization ID '{id}' in {component.name}. Synchronization aborted.",
+                    component);
+
+                return false;
+            }
+
+            contentsByID.Add(id, content);
+        }
+
+        HashSet<string> processedIDs = new();
+
+        for (int i = 0; i < entries.Count; i++)
+        {
+            HardcodedTextEntry entry = entries[i];
+
+            if (entry == null || string.IsNullOrWhiteSpace(entry.Text))
+                continue;
+
+            string localizationID = entry.LocalizationID;
+
+            if (!string.IsNullOrEmpty(localizationID))
+            {
+                if (!processedIDs.Add(localizationID))
+                {
+                    Debug.LogError(
+                        $"Duplicate Localization ID '{localizationID}' in HardcodedTextReference on {component.name}.",
+                        component);
+
+                    continue;
+                }
+            }
+
+            InGameText existing = null;
+
+            if (!string.IsNullOrEmpty(localizationID))
+                contentsByID.TryGetValue(localizationID, out existing);
 
             InGameText content;
 
+            InGameTextType textType = component.TextType;
+
             bool contentChanged = GetOrCreateContent(
-                text,
+                entry.Text,
                 existing,
                 "",
-                component.Contents[i].GetInGameTextType(),
+                textType,
+                localizationID,
                 out content
             );
 
-            if (existing != content)
+            if (content == null)
+                continue;
+
+            if (string.IsNullOrEmpty(localizationID))
             {
-                component.AssignContent(i, content);
+                localizationID = content.ID.ToString();
+
+                if (!component.Reference.SetLocalizationID(i, localizationID))
+                {
+                    Debug.LogError(
+                        $"Could not assign Localization ID to entry {i} on {component.name}.",
+                        component);
+
+                    continue;
+                }
+
+                MarkComponentDirty(component.Reference);
+                processedIDs.Add(localizationID);
+                changed = true;
+            }
+
+            if (existing == null)
+            {
+                if (!component.AssignContent(content))
+                {
+                    Debug.LogError(
+                        $"Could not assign InGameText '{content.name}' to {component.name}.",
+                        component);
+
+                    continue;
+                }
+
+                contentsByID.Add(localizationID, content);
                 MarkComponentDirty(component);
                 changed = true;
             }
@@ -242,8 +317,13 @@ public static class LocalizedTextComponentEditor
             if (contentChanged)
                 changed = true;
 
-            CountResult(contentChanged, existing == null,
-                ref created, ref updated, ref unchanged);
+            CountResult(
+                contentChanged,
+                existing == null,
+                ref created,
+                ref updated,
+                ref unchanged
+            );
         }
 
         return changed;
@@ -253,21 +333,28 @@ public static class LocalizedTextComponentEditor
     // SHARED CONTENT CREATION / UPDATE
     // =====================================
 
-    private static bool GetOrCreateContent(
-    string text,
+    private static bool GetOrCreateContent(string text,
     InGameText existing,
     string assetName,
     InGameTextType textType,
+    string localizationID,
     out InGameText content)
     {
         content = existing;
 
         if (existing == null)
         {
-            content = CreateContent(text, assetName, textType);
+            content = CreateContent(
+                text,
+                assetName,
+                textType,
+                localizationID
+            );
+
             return true;
         }
 
+        // Si ya existe, no necesitamos reconstruir su ID.
         if (existing.GetText() != text)
         {
             existing.SetText(text);
@@ -278,10 +365,10 @@ public static class LocalizedTextComponentEditor
         return false;
     }
 
-        private static InGameText CreateContent(
-    string text,
+    private static InGameText CreateContent(string text,
     string assetName,
-    InGameTextType textType)
+    InGameTextType textType,
+    string localizationID)
     {
         string fileName = GetAssetName(text, assetName);
 
@@ -302,6 +389,17 @@ public static class LocalizedTextComponentEditor
 
         content.SetText(text);
         content.SetTextType(textType);
+
+        // Restore persistent ID
+        if (!string.IsNullOrEmpty(localizationID))
+        {
+            if (!content.RestoreID(localizationID))
+            {
+                Debug.LogError($"Invalid Localization ID: {localizationID}");
+                UnityEngine.Object.DestroyImmediate(content);
+                return null;
+            }
+        }
 
         AssetDatabase.CreateAsset(content, path);
         DataServiceEditor.Register(content);

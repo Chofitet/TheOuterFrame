@@ -21,6 +21,14 @@ public class LogWindowController : MonoBehaviour
     [SerializeField] GameObject NoFilter;
     [SerializeField] GameObject LoadScreen;
 
+    HardcodedTextReference TextList;
+
+    private void Start()
+    {
+        TextList = GetComponent<HardcodedTextReference>();
+        NoEntriesText.text = TextList.GetHardcodedTextByIndex(1);
+    }
+
     public void AddEntry(Component sender, object obj)
     {
         LogEntryData data = (LogEntryData)obj;
@@ -119,7 +127,7 @@ public class LogWindowController : MonoBehaviour
             }
         }
 
-        if (FilterEntries.Count == 0) NoEntriesText.text = "SUBJECT UNAPPROACHED YET.\nFIX THAT BY DOING SOMETHING ALREADY!";
+        if (FilterEntries.Count == 0) NoEntriesText.text = TextList.GetHardcodedTextByIndex(2);
     }
 
     void ApplyTypeFilter(LogFilterType filterType)
@@ -142,7 +150,7 @@ public class LogWindowController : MonoBehaviour
     {
         FilterWith = null;
         if (LogEntries.Count != 0) NoEntriesText.text = "";
-        else NoEntriesText.text = "THE LOG IS EMPTY.\nDO SOMETHING ALREADY!";
+        else NoEntriesText.text = TextList.GetHardcodedTextByIndex(1); 
         foreach (LogEntryController entry in LogEntries)
         {
             entry.gameObject.SetActive(true);

@@ -20,9 +20,6 @@ public class LocalizeSystem : MonoBehaviour, IDataPersistence
         new LanguageData("es", "Español")
     };
 
-    [Header("Localization Settings")]
-    [SerializeField]
-    private List<LocalizationTextSettings> textSettings = new();
 
     private void Awake()
     {

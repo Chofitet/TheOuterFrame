@@ -1,4 +1,5 @@
 using DocumentFormat.OpenXml.Wordprocessing;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -15,7 +16,17 @@ public class InGameText : ContentType
     [SerializeField, Min(0)]
     private int maxCharacters = 0;
 
-    public override string GetText() => text;
+    public override string GetText()
+    {
+        if (LocalizeSystem.Instance == null)
+            return text;
+
+        return LocalizeSystem.Instance.GetLocalizedText(
+            ID.ToString(),
+            "text",
+            text
+        );
+    }
 
     public override string GetTextSecundary() => string.Empty;
 
@@ -54,4 +65,13 @@ public class InGameText : ContentType
            maxCharacters
        );
     }
+
+    public bool RestoreID(string id)
+    {
+        if (!Guid.TryParse(id, out Guid guid))
+            return false;
+
+        this.ID = guid;
+        return true;
     }
+}

@@ -12,9 +12,12 @@ public class AutomaticIdentifierGooAnim : MonoBehaviour
     [SerializeField] GameEvent OnCloseAutomaticGooIdentificator;
 
     string originalText;
+    HardcodedTextReference textList;
+
     private void Start()
     {
         originalText = textField.text;
+        textList = GetComponent<HardcodedTextReference>();
         Reset();
     }
 
@@ -54,7 +57,7 @@ public class AutomaticIdentifierGooAnim : MonoBehaviour
         while (timer < duration)
         {
             dotCount = (dotCount + 1) % 4;
-            pointText.text = "BOOTING" + new string('.', dotCount);
+            pointText.text = textList.GetHardcodedTextByIndex(1) + new string('.', dotCount);
 
             yield return new WaitForSeconds(interval);
             timer += interval;
