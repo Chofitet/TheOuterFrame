@@ -459,7 +459,7 @@ public static class LocalizedTextComponentEditor
         string assetName)
     {
         if (!string.IsNullOrEmpty(assetName))
-            return $"LocalizationText_{assetName}";
+            return $"{assetName}";
 
         if (string.IsNullOrWhiteSpace(text))
             return "LocalizationText_Empty";

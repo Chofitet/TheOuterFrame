@@ -37,7 +37,7 @@ public class LocalizedTextComponent : MonoBehaviour
     }
     private void Start()
     {
-        UpdateText();
+       // UpdateText(); encontrar una mejor forma de llamar a actualizarse los textos al entrar a una escena
     }
 
     public void UpdateText()
