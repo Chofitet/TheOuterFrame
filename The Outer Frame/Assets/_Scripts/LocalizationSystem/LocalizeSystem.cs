@@ -14,7 +14,7 @@ public class LocalizeSystem : MonoBehaviour, IDataPersistence
 
     public Action OnLanguageChanged;
 
-    public List<LanguageData> LangugesList = new List<LanguageData>()
+    public List<LanguageData> LanguagesList = new List<LanguageData>()
     {
         new LanguageData("en", "English"),
         new LanguageData("es", "Español")
@@ -32,7 +32,7 @@ public class LocalizeSystem : MonoBehaviour, IDataPersistence
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
-        CurrentLanguage = LangugesList[0];
+        CurrentLanguage = LanguagesList[0];
     }
 
     public void SetLanguage(LanguageData language)
@@ -113,23 +113,23 @@ public class LocalizeSystem : MonoBehaviour, IDataPersistence
 
     LanguageData GetLanguageByName(string name)
     {
-        foreach (LanguageData language in LangugesList)
+        foreach (LanguageData language in LanguagesList)
         {
             if (language.Name == name) return language;
         }
 
-        return LangugesList[0];
+        return LanguagesList[0];
     }
 
     private LanguageData GetLanguageByCode(string code)
     {
-        foreach (LanguageData language in LangugesList)
+        foreach (LanguageData language in LanguagesList)
         {
             if (language.Code == code)
                 return language;
         }
 
-        return LangugesList[0];
+        return LanguagesList[0];
     }
 
     public void LoadData(GameData data)

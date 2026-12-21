@@ -133,7 +133,7 @@ public class SettingsManager : MonoBehaviour
         int index = 0;
         string newLanguage;
 
-        foreach (LanguageData language in LocalizeSystem.Instance.LangugesList)
+        foreach (LanguageData language in LocalizeSystem.Instance.LanguagesList)
         {
             newLanguage = language.Name;
 
