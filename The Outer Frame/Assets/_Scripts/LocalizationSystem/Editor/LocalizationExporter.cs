@@ -28,7 +28,8 @@ public static class LocalizationExporter
             { typeof(TVNewType), "ReaciveNews" },
             { typeof(TVRandomNewType), "Random News" },
             { typeof(TVScheduledNewType), "Scheduled News" },
-            { typeof(StateEnum), "Actions" }
+            { typeof(StateEnum), "Actions" },
+            { typeof(IdentificatorGooQuestion), "Goo Protocol Questions" }
         };
 
     private static readonly Dictionary<InGameTextType, string> InGameTextSheetNames = new()

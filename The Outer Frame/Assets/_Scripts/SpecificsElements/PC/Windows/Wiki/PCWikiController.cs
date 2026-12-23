@@ -1,3 +1,4 @@
+using DocumentFormat.OpenXml.Office2010.Excel;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -194,6 +195,7 @@ public class PCWikiController : MonoBehaviour
             DataBaseFields[i].SetActive(true);
             TMP_Text auxText = DataBaseFields[i].transform.GetChild(2).GetComponent<TMP_Text>();
             auxText.text = auxDictionary[i];
+            auxText.text =  LocalizeSystem.Instance.GetLocalizedText(input.ID.ToString(), $"db_{i}", auxText.text);
             InstanciateRedactedBlock.IRM.InstanciateRedactedBlocks(auxText,null,false,true);
             FindableWordsManager.FWM.InstanciateFindableWord(DataBaseFields[i].transform.GetChild(2).GetComponent<TMP_Text>(),FindableBtnType.FindableBTN, FindableComesFrom.PC);
             HyperlinksManager.HLM.InstanciateHyperLink(DataBaseFields[i].transform.GetChild(2).GetComponent<TMP_Text>(), FindableBtnType.HyperLink);

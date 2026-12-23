@@ -1,3 +1,4 @@
+using DocumentFormat.OpenXml.EMMA;
 using DocumentFormat.OpenXml.Office2010.Excel;
 using System;
 using System.Collections;
@@ -38,7 +39,7 @@ public class ReportType : ContentType, IStateComparable, IReseteableScriptableOb
         }
 
     public override string GetTextSecundary(){ return TextForRepetition;}
-    public string GetTextForRepetition() { return TextForRepetition; }
+    public string GetTextForRepetition() { return LocalizeSystem.Instance.GetLocalizedText(ID.ToString(), "text_for_repetition", TextForRepetition);}
     public int GetChangeTimeOfAction() { return ChangeTimeOfAction; }
 
     public List<PhotoInfo> GetReportImage() { return Photos; }
@@ -47,7 +48,7 @@ public class ReportType : ContentType, IStateComparable, IReseteableScriptableOb
 
     public bool GetSecondToLastReport() { return SecondToLastReport; }
 
-    public string GetCustomStatus() { return CustomStatus; }
+    public string GetCustomStatus() { return LocalizeSystem.Instance.GetLocalizedText(ID.ToString(), "custom_status", CustomStatus); }
 
     private TimeData CompleteTime;
     public void SetTimeWhenWasDone()
@@ -219,6 +220,7 @@ public class ReportType : ContentType, IStateComparable, IReseteableScriptableOb
         foreach (PhotoInfo info in Photos)
         {
             info.EnsureID();
+            info.SetReportID(ID.ToString());
         }
     }
 #endif
@@ -254,12 +256,23 @@ public class PhotoInfo
     public string text;
     public Sprite photo;
     public string id;
+    public string reportID;
 
+    public string GetText()
+    {
+        return LocalizeSystem.Instance.GetLocalizedText(reportID, $"photo_text_{id}", text);
+    }
+    
 #if UNITY_EDITOR
     public void EnsureID()
     {
         if (string.IsNullOrEmpty(id))
             id = Guid.NewGuid().ToString();
+    }
+
+    public void SetReportID(string id)
+    {
+        reportID = id;
     }
 #endif
 }

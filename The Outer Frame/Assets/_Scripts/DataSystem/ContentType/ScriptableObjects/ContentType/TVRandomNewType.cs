@@ -42,7 +42,7 @@ public class TVRandomNewType : ContentType, INewType, IReseteableScriptableObjec
         TimeStreamedEnds = time;
         MarkDirty();
     }
-    public string GetHeadline() { return headline; }
+    public string GetHeadline() { return LocalizeSystem.Instance.GetLocalizedText(ID.ToString(), "Headline", headline); }
 
     public override string GetText() { return text; }
     public override string GetTextSecundary()
@@ -67,7 +67,7 @@ public class TVRandomNewType : ContentType, INewType, IReseteableScriptableObjec
 
     public string GetNewText()
     {
-        return text;
+        return LocalizeSystem.Instance.GetLocalizedText(ID.ToString(), "Text", text);
     }
 
     public bool GetStateConditionalToAppear()
@@ -96,7 +96,7 @@ public class TVRandomNewType : ContentType, INewType, IReseteableScriptableObjec
 
     public string GetHeadline2()
     {
-        return headlineTwoLines;
+        return LocalizeSystem.Instance.GetLocalizedText(ID.ToString(), "Headline Two Lines", headlineTwoLines);
     }
 
     public NewType GetNewType()

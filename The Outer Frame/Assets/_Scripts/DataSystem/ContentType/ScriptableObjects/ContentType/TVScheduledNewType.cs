@@ -38,7 +38,7 @@ public class TVScheduledNewType : ContentType, INewType, IReseteableScriptableOb
     //Lista de condicionantes y chequeo de si son true todas para desactivar o reprogramar noticia
 
     public TimeData GetTimeToShow() { return new TimeData(Day, Hour, Minute); }
-    public string GetHeadline() { return headline; }
+    public string GetHeadline() { return LocalizeSystem.Instance.GetLocalizedText(ID.ToString(), "Headline", headline); }
 
     public bool GetIfIsAEmergency() { return Emergency; }
 
@@ -131,7 +131,7 @@ public class TVScheduledNewType : ContentType, INewType, IReseteableScriptableOb
 
     public string GetNewText()
     {
-        return text;
+        return LocalizeSystem.Instance.GetLocalizedText(ID.ToString(), "Text", text);
     }
 
     public bool GetStateConditionalToAppear()
@@ -177,7 +177,7 @@ public class TVScheduledNewType : ContentType, INewType, IReseteableScriptableOb
 
     public string GetHeadline2()
     {
-        return headlineTwoLines;
+        return LocalizeSystem.Instance.GetLocalizedText(ID.ToString(), "Headline Two Lines", headlineTwoLines);
     }
 
     public NewType GetNewType()
@@ -236,7 +236,7 @@ public class TVScheduledNewType : ContentType, INewType, IReseteableScriptableOb
 
     public string PopupText
     {
-        get { return CustomAclarationAlert; }
+        get { return LocalizeSystem.Instance.GetLocalizedText(ID.ToString(), "Custom Aclaration Alert", CustomAclarationAlert); }
     }
 
     public PopUpType PopUpType

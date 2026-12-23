@@ -73,7 +73,8 @@ public class DataBaseType : ContentType,  IReseteableScriptableObject, ILocaliza
     public WordData GetAccessWord() { return AccessWord; }
     override public string GetText() 
         {
-            return text; 
+            if (LocalizeSystem.Instance) return  LocalizeSystem.Instance.GetLocalizedText(ID.ToString(), "text", text); 
+            else return text;
         }
     public override string GetTextSecundary(){ return text; }
     public Sprite GetImage() { return image; }

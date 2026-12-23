@@ -328,25 +328,6 @@ public class GooIdentificatorController : MonoBehaviour
 }
 
 [Serializable]
-public class IdentificatorGooQuestion
-{
-    [SerializeField] string question;
-    [SerializeField] List<string> answers;
-    [SerializeField] int correctAnswer;
-    int NumPage;
-
-    public void SetPage(int page)
-    {
-        NumPage = page;
-    }
-    public int GetPage() { return NumPage; }
-
-    public string GetQuestion() { return question;}
-    public List<string> GetAnswers() { return answers; }
-    public int GetCorrectAnswer() {  return correctAnswer;}
-}
-
-[Serializable]
 public class CodeArray
 {
     public int[] values = { -1, -1, -1, -1 };

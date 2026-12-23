@@ -57,8 +57,8 @@ public class CallType : ContentType, IStateComparable, IReseteableScriptableObje
     }
 
     public string GetDialogue() {
-        if (!isInterrupted) return Dialogue;
-        else return IterruptedDialogue;
+        if (!isInterrupted) return LocalizeSystem.Instance.GetLocalizedText(ID.ToString(), "Dialogue", Dialogue);
+        else return LocalizeSystem.Instance.GetLocalizedText(ID.ToString(), "Iterrupted Dialogue", IterruptedDialogue); 
     }
     public override string GetText() { return Dialogue; }
     public override string GetTextSecundary(){return IterruptedDialogue;}

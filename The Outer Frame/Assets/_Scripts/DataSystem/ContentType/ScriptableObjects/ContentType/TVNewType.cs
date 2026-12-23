@@ -44,7 +44,7 @@ public class TVNewType : ContentType, IStateComparable, INewType, IReseteableScr
         MarkDirty();
     }
 
-    public string GetHeadline() { return headline; }
+    public string GetHeadline() { return LocalizeSystem.Instance.GetLocalizedText(ID.ToString(), "Headline", headline); }
     public TimeData GetTimeWhenWasDone() { return CompleteTime; }
 
     public Sprite GetNewImag() { return image; }
@@ -73,7 +73,7 @@ public class TVNewType : ContentType, IStateComparable, INewType, IReseteableScr
         if (headline != "") return headline;
         else return headlineTwoLines;
     }
-    public string GetNewText() { return text; }
+    public string GetNewText() { return LocalizeSystem.Instance.GetLocalizedText(ID.ToString(), "Text", text); }
 
     public bool GetStateConditionalToAppear()
     {
@@ -233,7 +233,7 @@ public class TVNewType : ContentType, IStateComparable, INewType, IReseteableScr
 
     public bool GetWasStreamed() { return wasStremed; }
 
-    public string GetHeadline2() { return headlineTwoLines; }
+    public string GetHeadline2() { return LocalizeSystem.Instance.GetLocalizedText(ID.ToString(), "Headline Two Lines", headlineTwoLines); }
 
     public NewType GetNewType() { return newType; }
 
@@ -257,7 +257,7 @@ public class TVNewType : ContentType, IStateComparable, INewType, IReseteableScr
 
     public string PopupText
     {
-        get { return CustomAclarationAlert; }
+        get { return LocalizeSystem.Instance.GetLocalizedText(ID.ToString(), "Custom Aclaration Alert", CustomAclarationAlert); }
     }
 
     public PopUpType PopUpType

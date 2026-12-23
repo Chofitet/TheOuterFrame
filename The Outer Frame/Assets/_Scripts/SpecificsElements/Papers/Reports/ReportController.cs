@@ -31,17 +31,24 @@ public class ReportController : MonoBehaviour
     [SerializeField] Material materialUploadDB;
     [SerializeField] Material materialDispose;
 
+    HardcodedTextReference TextList;
+
     bool isNotCompleted;
     WordData word;
     ReportType report;
     bool IsAlreadyImposible;
+
+    private void OnEnable()
+    {
+        TextList = GetComponent<HardcodedTextReference>();
+    }
 
     public void initReport(WordData _word, ReportType _report, bool isAborted, bool isAlreadyDone, bool isTheSameAction, StateEnum isOtherActionInGroupDoing, bool isAlreadyImposible, bool isAVilifyBlockedAction, TimeData timeComplete,TimeData TimeToUnlockVilify, int AgentsUsed)
     {
         word = _word;
         report = _report;
         isNotCompleted = false;
-        string status = "<color=#006A0D>COMPLETED</color>";
+        string status = TextList.GetHardcodedTextByIndex(1);
         if (report.GetCustomStatus() != "") status = report.GetCustomStatus();
         UploadBTN.SetActive(true);
         StateEnum state = report.GetAction();
@@ -63,18 +70,18 @@ public class ReportController : MonoBehaviour
         {
             Resulttxt.text = report.GetTextForRepetition();
             FindableWordsManager.FWM.InstanciateFindableWord(Resulttxt, FindableBtnType.FindableBTN, FindableComesFrom.Report, report.FindableWords);
-            photo1.Set("REMEMBER TO READ", WrongResultImg[new System.Random().Next(2) == 0 ? 5 : 8]);
+            photo1.Set(TextList.GetHardcodedTextByIndex(3), WrongResultImg[new System.Random().Next(2) == 0 ? 5 : 8]);
             if (report.GetTextForRepetition() == "") Debug.LogWarning("No text for repetition in report: " + report.name);
-            status = "<color=#AE0000>REDUNDANT</color>";
+            status = TextList.GetHardcodedTextByIndex(2);
             isNotCompleted = true;
             UploadBTN.SetActive(false);
             DisposeBTN.SetActive(true);
         }
         else if (isTheSameAction)
         {
-            Resulttxt.text = "We are already doing that exact same thing.";
-            status = "<color=#AE0000>REDUNDANT</color>";
-            photo1.Set("REMEMBER?", WrongResultImg[8]);
+            Resulttxt.text = TextList.GetHardcodedTextByIndex(4);
+            status = TextList.GetHardcodedTextByIndex(2);
+            photo1.Set(TextList.GetHardcodedTextByIndex(5), WrongResultImg[8]);
             isNotCompleted = true;
             UploadBTN.SetActive(false);
             DisposeBTN.SetActive(true);
@@ -88,34 +95,40 @@ public class ReportController : MonoBehaviour
             if(otherActionIsAnIdea) auxName = "";
             else auxName = " " + word.GetFormNameVersion();
 
-            Resulttxt.text = "We are currently " + isOtherActionInGroupDoing.GetActioningVerb() + auxName + ".\n\r\n\rWe'll have to be done with THAT first.";
-            status = "<color=#AE0000>NOT RIGHT NOW</color>";
-            photo1.Set("JUST A MOMENT", WrongResultImg[6]);
+            string auxActioningText = isOtherActionInGroupDoing.GetActioningVerb() + auxName;
+
+            Resulttxt.text = $"{TextList.GetHardcodedTextByIndex(6)}";
+            Resulttxt.text = Resulttxt.text.Replace("{auxActioningText}", auxActioningText);
+            status = TextList.GetHardcodedTextByIndex(7);
+            photo1.Set(TextList.GetHardcodedTextByIndex(8), WrongResultImg[6]);
             isNotCompleted = true;
             UploadBTN.SetActive(false);
             DisposeBTN.SetActive(true);
         }
         else if (isAborted)
         {
-            Resulttxt.text = "The action " + actionVerb + Name + " was aborted successfully.";
-            status = "<color=#AE0000>ABORTED</color>";
-            photo1.Set("AS YOU SAID", WrongResultImg[7]);
+            string auxActionVerbName = actionVerb + Name;
+
+            Resulttxt.text = $"{TextList.GetHardcodedTextByIndex(9)}";
+            Resulttxt.text = Resulttxt.text.Replace("{auxActionVerbName}", auxActionVerbName);
+            status = TextList.GetHardcodedTextByIndex(10);
+            photo1.Set(TextList.GetHardcodedTextByIndex(11), WrongResultImg[7]);
             isNotCompleted = true;
             UploadBTN.SetActive(false);
             DisposeBTN.SetActive(true);
         }
         else if (report.GetIsAutomatic())
         {
-            status = "<color=#AE0000>IMPOSSIBLE</color>";
+            status = TextList.GetHardcodedTextByIndex(12);
 
             UploadBTN.SetActive(false);
             DisposeBTN.SetActive(true);
         }
         else if (isAlreadyImposible)
         {
-            Resulttxt.text = "We could have done that earlier, but the target’s state has changed.";
-            status = "<color=#AE0000>NO LONGER POSSIBLE</color>";
-            photo1.Set("MAYBE IN ANOTHER LIFE", WrongResultImg[new System.Random().Next(3, 5)]);
+            Resulttxt.text = TextList.GetHardcodedTextByIndex(13);
+            status = TextList.GetHardcodedTextByIndex(14);
+            photo1.Set(TextList.GetHardcodedTextByIndex(15), WrongResultImg[new System.Random().Next(3, 5)]);
             isNotCompleted = true;
             UploadBTN.SetActive(false);
             DisposeBTN.SetActive(true);
@@ -123,21 +136,27 @@ public class ReportController : MonoBehaviour
         }
         else if(isAVilifyBlockedAction)
         {
-            Resulttxt.text = $"People will get suspicious if we put so many of our ‘broadcasts’ up one after the other.\n\nLet’s try again after {TimeToUnlockVilify.Hour:00}:{TimeToUnlockVilify.Minute:00}.";
+            string auxBroadcastTime = $"{TimeToUnlockVilify.Hour:00}:{TimeToUnlockVilify.Minute:00}";
 
-            status = "<color=#AE0000>WITHHELD</color>";
+            Resulttxt.text = $"{TextList.GetHardcodedTextByIndex(16)}";
+            Resulttxt.text = Resulttxt.text.Replace("{auxBroadcastTime}", auxBroadcastTime);
+
+            status = TextList.GetHardcodedTextByIndex(17);
 
             isNotCompleted = true;
-            photo1.Set("LET'S NOT ABUSE IT", WrongResultImg[6]);
+            photo1.Set(TextList.GetHardcodedTextByIndex(18), WrongResultImg[6]);
             UploadBTN.SetActive(false);
             DisposeBTN.SetActive(true);
         }
         else if(AgentsUsed < state.GetAgentsNeeded() && AgentsUsed != -1)
         {
-            Resulttxt.text = $"There are not enough agents available.\r\nWe need {state.GetAgentsNeeded()} to carry that one out.";
-            status = "<color=#AE0000>UNDERSTAFFED</color>";
+            string auxAgentsNeeded = state.GetAgentsNeeded().ToString();
+
+            Resulttxt.text = $"{TextList.GetHardcodedTextByIndex(19)}";
+            Resulttxt.text = Resulttxt.text.Replace("{auxAgentsNeeded}", auxAgentsNeeded);
+            status = TextList.GetHardcodedTextByIndex(20);
             int photoIndex = 7 + state.GetAgentsNeeded();
-            photo1.Set("A LIL' TEAM\n\rLIKE THIS", WrongResultImg[photoIndex]);
+            photo1.Set(TextList.GetHardcodedTextByIndex(21), WrongResultImg[photoIndex]);
             isNotCompleted = true;
             UploadBTN.SetActive(false);
             DisposeBTN.SetActive(true);
@@ -180,11 +199,11 @@ public class ReportController : MonoBehaviour
             return;
         }
 
-        if (photoInfo.Count >= 1) photo1.Set(photoInfo[0]?.text, photoInfo[0]?.photo);
-        if (photoInfo.Count >= 2) photo2.Set(photoInfo[1]?.text, photoInfo[1]?.photo);
-        if (photoInfo.Count >= 3) photo3.Set(photoInfo[2]?.text, photoInfo[2]?.photo);
-        if (photoInfo.Count >= 4) photo4.Set(photoInfo[3]?.text, photoInfo[3]?.photo);
-        if (photoInfo.Count >= 5) photo5.Set(photoInfo[4]?.text, photoInfo[4]?.photo);
+        if (photoInfo.Count >= 1) photo1.Set(photoInfo[0]?.GetText(), photoInfo[0]?.photo);
+        if (photoInfo.Count >= 2) photo2.Set(photoInfo[1]?.GetText(), photoInfo[1]?.photo);
+        if (photoInfo.Count >= 3) photo3.Set(photoInfo[2]?.GetText(), photoInfo[2]?.photo);
+        if (photoInfo.Count >= 4) photo4.Set(photoInfo[3]?.GetText(), photoInfo[3]?.photo);
+        if (photoInfo.Count >= 5) photo5.Set(photoInfo[4]?.GetText(), photoInfo[4]?.photo);
 
     }
 
