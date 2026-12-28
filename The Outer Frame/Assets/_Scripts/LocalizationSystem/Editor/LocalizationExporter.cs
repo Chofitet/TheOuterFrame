@@ -233,6 +233,8 @@ public static class LocalizationExporter
                 return;
             }
 
+            ExportFindableWords(workbook);
+
             if (File.Exists(path))
                 workbook.Save();
             else
@@ -279,6 +281,122 @@ public static class LocalizationExporter
             worksheet.Column(5).Style.Alignment.WrapText = true;
             worksheet.Column(6).Style.Alignment.WrapText = true;
         }
+    }
+
+    private static void ExportFindableWords(XLWorkbook workbook)
+    {
+        const string sheetName = "FindableWords";
+
+        IXLWorksheet worksheet;
+
+        if (workbook.Worksheets.Contains(sheetName))
+            worksheet = workbook.Worksheet(sheetName);
+        else
+            worksheet = workbook.Worksheets.Add(sheetName);
+
+        SetupFindableSheet(worksheet);
+
+        // Recuperamos las filas existentes por ContentID.
+        Dictionary<string, int> existingRows = new Dictionary<string, int>();
+
+        foreach (var row in worksheet.RowsUsed().Skip(1))
+        {
+            string id = row.Cell(1).GetString();
+
+            if (!string.IsNullOrWhiteSpace(id) && !existingRows.ContainsKey(id))
+                existingRows.Add(id, row.RowNumber());
+        }
+
+        int nextRow = (worksheet.LastRowUsed()?.RowNumber() ?? 1) + 1;
+
+        string[] assets = AssetDatabase.FindAssets("t:WordData");
+
+        int exported = 0;
+        int added = 0;
+
+        foreach (string guid in assets)
+        {
+            string assetPath = AssetDatabase.GUIDToAssetPath(guid);
+
+            WordData word = AssetDatabase.LoadAssetAtPath<WordData>(assetPath);
+
+            if (word == null)
+                continue;
+
+            Guid contentID;
+
+            try
+            {
+                contentID = word.ID;
+            }
+            catch (FormatException)
+            {
+                Debug.LogWarning($"Invalid ID: {word.name}");
+                continue;
+            }
+
+            if (contentID == Guid.Empty)
+            {
+                Debug.LogWarning($"WordData without ID: {word.name}");
+                continue;
+            }
+
+            string id = contentID.ToString();
+
+            int row;
+
+            if (!existingRows.TryGetValue(id, out row))
+            {
+                row = nextRow++;
+                existingRows.Add(id, row);
+                added++;
+            }
+
+            worksheet.Cell(row, 1).Value = id;
+            worksheet.Cell(row, 2).Value = word.name;
+            worksheet.Cell(row, 3).Value = "FindableWordList";
+            worksheet.Cell(row, 4).Value = 55;
+
+
+            worksheet.Cell(row, 5).Value =
+                string.Join("\n", word.GetFindableList());
+
+            exported++;
+        }
+
+        Debug.Log(
+            $"FindableWords synchronized! " +
+            $"Exported: {exported}. " +
+            $"New entries: {added}."
+        );
+    }
+
+    private static void SetupFindableSheet(IXLWorksheet worksheet)
+    {
+        if (worksheet.LastRowUsed() != null)
+            return;
+
+        //worksheet.Cell(1, 1).Value = "It is mandatory to add all translated variations of a word to its list!\r\n\r\nGo to the corresponding language column and add each new translation on a separate line.";
+
+        worksheet.Cell(1, 1).Value = "ContentID";
+        worksheet.Cell(1, 2).Value = "FileName";
+        worksheet.Cell(1, 3).Value = "Key";
+        worksheet.Cell(1, 4).Value = "CharacterLimit";
+        worksheet.Cell(1, 5).Value = "English";
+        worksheet.Cell(1, 6).Value = "Spanish";
+
+        worksheet.Row(1).Style.Font.Bold = true;
+        worksheet.SheetView.FreezeRows(1);
+
+        worksheet.Column(1).Width = 38;
+        worksheet.Column(2).Width = 25;
+        worksheet.Column(3).Width = 25;
+        worksheet.Column(4).Width = 10;
+        worksheet.Column(5).Width = 50;
+        worksheet.Column(6).Width = 50;
+
+        worksheet.Column(5).Style.Alignment.WrapText = true;
+        worksheet.Column(6).Style.Alignment.WrapText = true;
     }
 
     private static Dictionary<string, int> GetExistingRows(

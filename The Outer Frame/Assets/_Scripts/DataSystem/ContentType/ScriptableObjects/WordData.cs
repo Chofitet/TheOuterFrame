@@ -533,7 +533,7 @@ public class WordData : DataType, IReseteableScriptableObject, ILocalizable
         if (comesFromDBTitle)
             return RemoveNonWordChars(GetDatabaseNameVersion().Trim());
 
-        foreach (string s in FindableAs)
+        foreach (string s in RuntimeFindableAs)
         {
             string normalizedFindable = RemoveNonWordChars(s.Trim());
 
@@ -658,7 +658,7 @@ public class WordData : DataType, IReseteableScriptableObject, ILocalizable
     {
         string WordToRemove = "";
 
-        foreach(string s in FindableAs)
+        foreach(string s in RuntimeFindableAs)
         {
             if(foundAsTxt == s)
             {
@@ -666,26 +666,29 @@ public class WordData : DataType, IReseteableScriptableObject, ILocalizable
             }
         }
 
-        FindableAs.Remove(WordToRemove);
+        RuntimeFindableAs.Remove(WordToRemove);
     }
 
-    List<string> InitFindableAs;
+    List<string> RuntimeFindableAs;
     void SaveFindableAs()
     {
-        InitFindableAs = new List<string>(FindableAs);
+        RuntimeFindableAs = new List<string>(FindableAs);
+        if (LocalizeSystem.Instance) RuntimeFindableAs = LocalizeSystem.Instance.GetLocalizedFindableWords(ID.ToString(), FindableAs);
         AddFormDataBaseOnFindableAs();
     }
 
     void RestartFindableAs()
     {
-        FindableAs = new List<string>(InitFindableAs);
+        //FindableAs = new List<string>(InitFindableAs);
     }
 
     public List<string> GetFindableList() { return FindableAs; }
 
+    public List<string> GetRuntimeFindableList() { return FindableAs; }
+
     void AddFormDataBaseOnFindableAs()
     {
-        if (DatabaseNameVersion != "" && AddDatabaseVersionOnFindableList)  FindableAs.Add(DatabaseNameVersion);
+        if (DatabaseNameVersion != "" && AddDatabaseVersionOnFindableList) RuntimeFindableAs.Add(LocalizeSystem.Instance.GetLocalizedText(ID.ToString(), "data_base_name_version",DatabaseNameVersion));
     }
 
     public TimeData GetTimeOfState(StateEnum state)
@@ -807,7 +810,7 @@ public class WordData : DataType, IReseteableScriptableObject, ILocalizable
             25
         );
 
-        foreach(string findableAs in FindableAs)
+        /*foreach(string findableAs in FindableAs)
         {
             yield return new LocalizationEntry(
             "findable_as",
@@ -815,7 +818,7 @@ public class WordData : DataType, IReseteableScriptableObject, ILocalizable
             findableAs,
             60
         );
-        }
+        }*/
 
         yield return new LocalizationEntry(
             "form_name_version",

@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -109,6 +110,24 @@ public class LocalizeSystem : MonoBehaviour, IDataPersistence
     private string GetKey(string id, string key)
     {
         return id + "_" + key;
+    }
+
+    public List<string> GetLocalizedFindableWords(string id, List<string> originalList)
+    {
+        string originalText = string.Join("\n", originalList);
+
+        string localizedText = GetLocalizedText(
+            id,
+            "FindableWordList",
+            originalText
+        );
+
+        return localizedText
+            .Split(new[] { "\r\n", "\n", "\r" },
+                StringSplitOptions.RemoveEmptyEntries)
+            .Select(x => x.Trim())
+            .Where(x => !string.IsNullOrWhiteSpace(x))
+            .ToList();
     }
 
     LanguageData GetLanguageByName(string name)

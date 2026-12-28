@@ -44,7 +44,8 @@ public class WordsManager : MonoBehaviour
         {
             word.CleanHistory();
             word.SetIsFound(false);
-            
+            word.InitSet();
+
         }
 
         SetVilifiedCondition();
@@ -54,7 +55,7 @@ public class WordsManager : MonoBehaviour
     {
         foreach (WordData word in wordsDic)
         {
-            word.InitSet();
+            
             word.SetListOfActions(Actions);
         }
 

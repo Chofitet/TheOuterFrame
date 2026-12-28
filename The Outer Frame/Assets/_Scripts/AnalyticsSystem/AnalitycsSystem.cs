@@ -6,6 +6,7 @@ using UnityEngine;
 public class AnalitycsSystem : MonoBehaviour
 {
     [SerializeField] GameEvent OnExportAnalytics;
+    [SerializeField] bool isActive;
 
     private void OnApplicationQuit()
     {
@@ -14,6 +15,7 @@ public class AnalitycsSystem : MonoBehaviour
 
     public void ExportAnalytics(Component sender,object obj)
     {
+        if (!isActive) return;
         TimeSpan runTime = DateTime.Now - initTime;
 
         string runTimeString = runTime.ToString(@"hh\:mm\:ss");
