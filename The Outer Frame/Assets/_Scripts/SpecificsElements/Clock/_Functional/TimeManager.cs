@@ -56,8 +56,8 @@ public class TimeManager : MonoBehaviour
         TimeVariation = NormalTimeValue * 60;
 
         Day = 00;
-        Hour = 04;
-        Minute = 25;
+        Hour = 11;
+        Minute = 58;
     }
 
     int Seconds;

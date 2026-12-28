@@ -35,7 +35,7 @@ public class ClockController : MonoBehaviour
         TM = TimeManager.timeManager;
         anim = GetComponent<Animator>();
 
-        Minute = $"{TM.GetActualMinute():00}";
+        /*Minute = $"{TM.GetActualMinute():00}";
 
         MinuteMovibleFlipFront.text = Minute;
         MinuteInamovibleFlipFront.text = Minute;
@@ -47,18 +47,18 @@ public class ClockController : MonoBehaviour
         HourMovibleFlipFront.text = Hour;
         HourInamovibleFlipFront.text = Hour;
         HourInamovibleFlipBack.text = Hour;
-        HourMovibleFlipBack.text = Hour;
+        HourMovibleFlipBack.text = Hour;*/
     }
 
     private void OnEnable()
     {
-        TimeManager.OnMinuteChange += UpdateMinuteClock;
-        TimeManager.OnHourChange += UpdateHourClock;
+        //TimeManager.OnMinuteChange += UpdateMinuteClock;
+        //TimeManager.OnHourChange += UpdateHourClock;
     }
     private void OnDisable()
     {
-        TimeManager.OnMinuteChange -= UpdateMinuteClock;
-        TimeManager.OnHourChange -= UpdateHourClock;
+       // TimeManager.OnMinuteChange -= UpdateMinuteClock;
+       // TimeManager.OnHourChange -= UpdateHourClock;
     }
 
     string Minute;
