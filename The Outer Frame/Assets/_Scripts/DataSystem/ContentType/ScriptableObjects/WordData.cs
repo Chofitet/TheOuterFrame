@@ -705,7 +705,7 @@ public class WordData : DataType, IReseteableScriptableObject, ILocalizable
 
     void AddFormDataBaseOnFindableAs()
     {
-        if (DatabaseNameVersion != "" && AddDatabaseVersionOnFindableList) FindableAs.Add(DatabaseNameVersion);
+        if (DatabaseNameVersion != "" && AddDatabaseVersionOnFindableList) FindableAs.Add(LocalizeSystem.Instance.GetLocalizedText(ID.ToString(), "data_base_name_version", DatabaseNameVersion));
     }
 
     public TimeData GetTimeOfState(StateEnum state)

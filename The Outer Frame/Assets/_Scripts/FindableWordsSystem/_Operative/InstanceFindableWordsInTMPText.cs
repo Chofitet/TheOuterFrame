@@ -10,8 +10,14 @@ public class InstanceFindableWordsInTMPText : MonoBehaviour
     private void Awake()
     {
         textField = GetComponent<TMP_Text>();
-       //FindableWordsManager.FWM.InstanciateFindableWord(textField, FindableBtnType.FindableBTN);
+        // FindableWordsManager.FWM.InstanciateFindableWord(textField, FindableBtnType.FindableBTN);
 
+    }
+
+    private void Start()
+    {
+        textField = GetComponent<TMP_Text>();
+        FindableWordsManager.FWM.InstanciateFindableWord(textField, FindableBtnType.FindableBTN);
     }
 
     private void OnEnable()
@@ -27,6 +33,6 @@ public class InstanceFindableWordsInTMPText : MonoBehaviour
 
     public void InstanciateWords(Component sender, object obj)
     {
-        FindableWordsManager.FWM.InstanciateFindableWord(textField, FindableBtnType.FindableBTN);
+       // FindableWordsManager.FWM.InstanciateFindableWord(textField, FindableBtnType.FindableBTN);
     }    
 }
