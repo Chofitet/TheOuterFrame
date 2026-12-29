@@ -43,6 +43,12 @@ public class CallType : ContentType, IStateComparable, IReseteableScriptableObje
     [NonSerialized] TimeData CachedStartTime;
     [NonSerialized] TimeData CachedFinishTime;
 
+
+    [FoldoutGroup("Localize Notes")]
+    [SerializeField][TextArea(minLines: 2, maxLines: 3)] string DialogueNote;
+    [FoldoutGroup("Localize Notes")]
+    [SerializeField][TextArea(minLines: 2, maxLines: 3)] string InterruptedDialogueNote;
+
     public override void ResetScriptableObject()
     {
         isCatch = false;
@@ -231,6 +237,7 @@ public class CallType : ContentType, IStateComparable, IReseteableScriptableObje
             "Dialogue",
             nameof(Dialogue),
             Dialogue,
+            DialogueNote,
             1600
         );
 
@@ -238,6 +245,7 @@ public class CallType : ContentType, IStateComparable, IReseteableScriptableObje
             "Iterrupted Dialogue",
             nameof(IterruptedDialogue),
             IterruptedDialogue,
+            InterruptedDialogueNote,
             1600
         );
     }

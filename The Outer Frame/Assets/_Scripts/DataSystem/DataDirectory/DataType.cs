@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class DataType : ScriptableObject
 {
-    [SerializeField] private string id;
+    [HideInInspector][SerializeField] private string id;
 
     public Guid ID
     {

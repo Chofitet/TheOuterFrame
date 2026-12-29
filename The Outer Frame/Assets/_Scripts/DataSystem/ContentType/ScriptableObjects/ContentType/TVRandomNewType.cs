@@ -21,6 +21,13 @@ public class TVRandomNewType : ContentType, INewType, IReseteableScriptableObjec
          ScriptableObjectResetter.instance?.RegisterScriptableObject(this);
      }*/
 
+    [FoldoutGroup("Localize Notes")]
+    [SerializeField][TextArea(minLines: 2, maxLines: 3)] string headlineNote;
+    [FoldoutGroup("Localize Notes")]
+    [SerializeField][TextArea(minLines: 2, maxLines: 3)] string headlineTwoLinesNote;
+    [FoldoutGroup("Localize Notes")]
+    [SerializeField][TextArea(minLines: 2, maxLines: 3)] string textNote;
+
     public void ResetScriptableObject()
     {
         wasStremed = false;
@@ -138,6 +145,7 @@ public class TVRandomNewType : ContentType, INewType, IReseteableScriptableObjec
             "Headline",
             nameof(headline),
             headline,
+            headlineNote,
             33
         );
 
@@ -145,6 +153,7 @@ public class TVRandomNewType : ContentType, INewType, IReseteableScriptableObjec
             "Headline Two Lines",
             nameof(headlineTwoLines),
             headlineTwoLines,
+            headlineTwoLinesNote,
             78
         );
 
@@ -152,6 +161,7 @@ public class TVRandomNewType : ContentType, INewType, IReseteableScriptableObjec
             "Text",
             nameof(text),
             text,
+            textNote,
             215
         );
 

@@ -10,6 +10,11 @@ using UnityEngine.UI;
 [CreateAssetMenu(fileName = "New Report", menuName = "Report")]
 public class ReportType : ContentType, IStateComparable, IReseteableScriptableObject
 {
+    // [localization dropdown]
+
+    
+    
+
     [SerializeField] StateEnum Action;
     [SerializeField] StateEnum state;
     [SerializeField] bool isAutomatic;
@@ -30,6 +35,13 @@ public class ReportType : ContentType, IStateComparable, IReseteableScriptableOb
     [NonSerialized] bool wasSet;
     [NonSerialized] bool doing;
     [NonSerialized] bool wasRegisteredInDB;
+
+    [FoldoutGroup("Localize Notes")]
+    [SerializeField][TextArea(minLines: 2, maxLines: 3)] string TextNote;
+    [FoldoutGroup("Localize Notes")]
+    [SerializeField][TextArea(minLines: 2, maxLines: 3)] string TextForRepetitionNote;
+    [FoldoutGroup("Localize Notes")]
+    [SerializeField][TextArea(minLines: 2, maxLines: 3)] string CustomStatusNote;
 
     public StateEnum GetState() { return state; }
     public StateEnum GetAction() { return Action; }
@@ -186,6 +198,7 @@ public class ReportType : ContentType, IStateComparable, IReseteableScriptableOb
            "text",
            nameof(Text),
            Text,
+           TextNote,
            645 //with 2 photos
        );
 
@@ -193,6 +206,7 @@ public class ReportType : ContentType, IStateComparable, IReseteableScriptableOb
             "text_for_repetition",
             nameof(TextForRepetition),
             TextForRepetition,
+            TextForRepetitionNote,
             645
         );
 
@@ -200,6 +214,7 @@ public class ReportType : ContentType, IStateComparable, IReseteableScriptableOb
             "custom_status",
             nameof(CustomStatus),
             CustomStatus,
+            CustomStatusNote,
             20
         );
 
@@ -209,6 +224,7 @@ public class ReportType : ContentType, IStateComparable, IReseteableScriptableOb
              $"photo_text_{info.id}",
             nameof(info.text),
             info.text,
+            info.LocalizationNote,
             50
         );
         }
@@ -255,9 +271,9 @@ public class PhotoInfo
 {
     public string text;
     public Sprite photo;
-    public string id;
-    public string reportID;
-
+    [HideInInspector] public string id;
+    [HideInInspector] public string reportID;
+    public string LocalizationNote;
     public string GetText()
     {
         return LocalizeSystem.Instance.GetLocalizedText(reportID, $"photo_text_{id}", text);

@@ -6,6 +6,8 @@ using System;
 [CreateAssetMenu(fileName = "New TVNew", menuName = "News/ReactiveNew")]
 public class TVNewType : ContentType, IStateComparable, INewType, IReseteableScriptableObject, IPopUp, IAnalytics, ILocalizable
 {
+
+
     [HideInInspector][SerializeField] StateEnum state;
     [SerializeField][TextArea(minLines: 3, maxLines: 10)] string headline;
     [TextArea(minLines: 3, maxLines: 10)][SerializeField] string headlineTwoLines;
@@ -23,6 +25,15 @@ public class TVNewType : ContentType, IStateComparable, INewType, IReseteableScr
     [NonSerialized] bool wasStremed;
     [NonSerialized] TimeData TimeWasStreamed;
     bool isOrderMatters;
+
+    [FoldoutGroup("Localize Notes")]
+    [SerializeField][TextArea(minLines: 2, maxLines: 3)] string headlineNote;
+    [FoldoutGroup("Localize Notes")]
+    [SerializeField][TextArea(minLines: 2, maxLines: 3)] string headlineTwoLinesNote;
+    [FoldoutGroup("Localize Notes")]
+    [SerializeField][TextArea(minLines: 2, maxLines: 3)] string textNote;
+    [FoldoutGroup("Localize Notes")]
+    [SerializeField][TextArea(minLines: 2, maxLines: 3)] string CustomAclarationAlertNote;
 
     public override void ResetScriptableObject()
     {
@@ -277,6 +288,7 @@ public class TVNewType : ContentType, IStateComparable, INewType, IReseteableScr
             "Headline",
             nameof(headline),
             headline,
+            headlineNote,
             33
         );
 
@@ -284,6 +296,7 @@ public class TVNewType : ContentType, IStateComparable, INewType, IReseteableScr
             "Headline Two Lines",
             nameof(headlineTwoLines),
             headlineTwoLines,
+            headlineTwoLinesNote,
             78
         );
 
@@ -291,6 +304,7 @@ public class TVNewType : ContentType, IStateComparable, INewType, IReseteableScr
             "Text",
             nameof(text),
             text,
+            textNote,
             215
         );
 
@@ -298,6 +312,7 @@ public class TVNewType : ContentType, IStateComparable, INewType, IReseteableScr
             "Custom Aclaration Alert",
             nameof(CustomAclarationAlert),
             CustomAclarationAlert,
+            CustomAclarationAlertNote,
             73
         );
     }

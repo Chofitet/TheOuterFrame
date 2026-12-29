@@ -9,6 +9,19 @@ using UnityEngine.Serialization;
 [CreateAssetMenu(fileName = "New Word", menuName = "Word")]
 public class WordData : DataType, IReseteableScriptableObject, ILocalizable
 {
+    [FoldoutGroup("Localize Notes")]
+    [SerializeField][TextArea(minLines: 2, maxLines: 3)] string wordNameNote;
+    [FoldoutGroup("Localize Notes")]
+    [SerializeField][TextArea(minLines: 2, maxLines: 3)] string FormNameVersionNote;
+    [FoldoutGroup("Localize Notes")]
+    [SerializeField][TextArea(minLines: 2, maxLines: 3)] string DatabaseNameVersionNote;
+    [FoldoutGroup("Localize Notes")]
+    [SerializeField][TextArea(minLines: 2, maxLines: 3)] string ProgressorNameVersionNote;
+    [FoldoutGroup("Localize Notes")]
+    [SerializeField][TextArea(minLines: 2, maxLines: 3)] string ApInformLocationNote;
+    [FoldoutGroup("Localize Notes")]
+    [SerializeField][TextArea(minLines: 2, maxLines: 3)] string FindableWordNote;
+
     [Header("Word General Data")]
     [SerializeField] string wordName;
     [SerializeField] List<string> FindableAs = new List<string>();
@@ -65,6 +78,9 @@ public class WordData : DataType, IReseteableScriptableObject, ILocalizable
     [NonSerialized] bool WordWasRemember;
     [NonSerialized] bool AppearOnReport = false;
     [NonSerialized] int MemberWordNumPaperModel = 0;
+
+    
+
     #region GetInputLogic
 
     public override void ResetScriptableObject()
@@ -808,9 +824,9 @@ public class WordData : DataType, IReseteableScriptableObject, ILocalizable
 
     ReportType GetVilifyReport()
     {
-        foreach(ReportType report in reportTypes)
+        foreach (ReportType report in reportTypes)
         {
-            if(report.name.ToLower().Contains("vili"))
+            if (report.name.ToLower().Contains("vili"))
             {
                 return report;
             }
@@ -818,12 +834,15 @@ public class WordData : DataType, IReseteableScriptableObject, ILocalizable
         return null;
     }
 
+    public string GetFindableWordLocalizationNote() { return FindableWordNote; }
+
     public IEnumerable<LocalizationEntry> GetLocalizationEntries()
     {
         yield return new LocalizationEntry(
             "word_name",
             nameof(wordName),
             wordName,
+            wordNameNote,
             25
         );
 
@@ -841,24 +860,28 @@ public class WordData : DataType, IReseteableScriptableObject, ILocalizable
             "form_name_version",
             nameof(FormNameVersion),
             FormNameVersion,
+            FormNameVersionNote,
             25
         );
         yield return new LocalizationEntry(
             "data_base_name_version",
             nameof(DatabaseNameVersion),
             DatabaseNameVersion,
+            DatabaseNameVersionNote,
             25
         );
         yield return new LocalizationEntry(
             "progressor_base_name_version",
             nameof(ProgressorNameVersion),
             ProgressorNameVersion,
+            ProgressorNameVersionNote,
             25
         );
         yield return new LocalizationEntry(
             "ap_inform_location",
             nameof(ApInformLocation),
             ApInformLocation,
+            ApInformLocationNote,
             24
 
         );

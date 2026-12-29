@@ -29,6 +29,15 @@ public class TVScheduledNewType : ContentType, INewType, IReseteableScriptableOb
     [NonSerialized] bool wasStremed;
     [NonSerialized] TimeData TimeStreamedEnds;
 
+    [FoldoutGroup("Localize Notes")]
+    [SerializeField][TextArea(minLines: 2, maxLines: 3)] string headlineNote;
+    [FoldoutGroup("Localize Notes")]
+    [SerializeField][TextArea(minLines: 2, maxLines: 3)] string headlineTwoLinesNote;
+    [FoldoutGroup("Localize Notes")]
+    [SerializeField][TextArea(minLines: 2, maxLines: 3)] string textNote;
+    [FoldoutGroup("Localize Notes")]
+    [SerializeField][TextArea(minLines: 2, maxLines: 3)] string CustomAclarationAlertNote;
+
     public override void ResetScriptableObject()
     {
         wasStremed = false;
@@ -207,6 +216,7 @@ public class TVScheduledNewType : ContentType, INewType, IReseteableScriptableOb
             "Headline",
             nameof(headline),
             headline,
+            headlineNote,
             33
         );
 
@@ -214,6 +224,7 @@ public class TVScheduledNewType : ContentType, INewType, IReseteableScriptableOb
             "Headline Two Lines",
             nameof(headlineTwoLines),
             headlineTwoLines,
+            headlineTwoLinesNote,
             78
         );
 
@@ -221,6 +232,7 @@ public class TVScheduledNewType : ContentType, INewType, IReseteableScriptableOb
             "Text",
             nameof(text),
             text,
+            textNote,
             215
         );
 
@@ -228,6 +240,7 @@ public class TVScheduledNewType : ContentType, INewType, IReseteableScriptableOb
             "Custom Aclaration Alert",
             nameof(CustomAclarationAlert),
             CustomAclarationAlert,
+            CustomAclarationAlertNote,
             73
         );
     }

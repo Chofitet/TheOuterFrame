@@ -8,12 +8,14 @@ public class LocalizationEntry
     public string PropertyPath;
     public string English;
     public int WordsCount;
+    public string Note;
     public int CharactersLimit;
-    public LocalizationEntry(string key, string propertyPath, string english, int charactersLimit)
+    public LocalizationEntry(string key, string propertyPath, string english,string note, int charactersLimit)
     {
         Key = key;
         PropertyPath = propertyPath;
         English = english;
+        Note = note;
         CharactersLimit = charactersLimit;
     }
 }

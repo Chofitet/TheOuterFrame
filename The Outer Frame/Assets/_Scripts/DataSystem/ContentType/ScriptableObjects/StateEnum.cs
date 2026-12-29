@@ -21,9 +21,23 @@ public class StateEnum : DataType, IReseteableScriptableObject, ILocalizable
     [SerializeField] string IdeaInfinitiveVerb;
     [SerializeField] string IdeaWord;
 
+    [FoldoutGroup("Localize Notes")]
+    [SerializeField][TextArea(minLines: 2, maxLines: 3)] string InfinitiveVerbNote;
+    [FoldoutGroup("Localize Notes")]
+    [SerializeField][TextArea(minLines: 2, maxLines: 3)] string ActioningNote;
+    [FoldoutGroup("Localize Notes")]
+    [SerializeField][TextArea(minLines: 2, maxLines: 3)] string ActionedNote;
+    [FoldoutGroup("Localize Notes")]
+    [SerializeField][TextArea(minLines: 2, maxLines: 3)] string observationtxtNote;
+    [FoldoutGroup("Localize Notes")]
+    [SerializeField][TextArea(minLines: 2, maxLines: 3)] string IdeaVerbNote;
+    [FoldoutGroup("Localize Notes")]
+    [SerializeField][TextArea(minLines: 2, maxLines: 3)] string IdeaInfinitiveVerbNote;
+    [FoldoutGroup("Localize Notes")]
+    [SerializeField][TextArea(minLines: 2, maxLines: 3)] string IdeaWordNote;
 
-    
-    
+
+
     [NonSerialized] bool isDone;
     [NonSerialized] bool isWrittenOnAP;
     [HideInInspector][SerializeField] List<ConditionalClass> InactiveConditionals = new List<ConditionalClass>();
@@ -37,23 +51,24 @@ public class StateEnum : DataType, IReseteableScriptableObject, ILocalizable
 
     public int GetTime() { return TimeToComplete; }
     public int GetTimeToShowNew() { return TimeToShowNew; }
-    public string GetInfinitiveVerb() { return InfinitiveVerb; }
-    public string GetActioningVerb() { return Actioning; }
-    public string GetActionedVerb() { return Actioned; }
+    public string GetInfinitiveVerb() { 
+        return LocalizeSystem.Instance.GetLocalizedText(ID.ToString(), "infinitive_verb", InfinitiveVerb); }
+    public string GetActioningVerb() { return LocalizeSystem.Instance.GetLocalizedText(ID.ToString(), "actioning", Actioning); }
+    public string GetActionedVerb() { return LocalizeSystem.Instance.GetLocalizedText(ID.ToString(), "actioned" ,Actioned); }
 
-    public string GetIdeaInfinitiveVerb() { return IdeaInfinitiveVerb; }
+    public string GetIdeaInfinitiveVerb() { return LocalizeSystem.Instance.GetLocalizedText(ID.ToString(), "idea_infinitive_verb", IdeaInfinitiveVerb); }
 
     public WordData GetSpecialActionWord() { return IdeaWordData; }
 
     public string GetSpeticialActionWordName()
     {
         if (IdeaWord == "") return IdeaWordData.GetProgressorNameVersion();
-        else return IdeaWord;
+        else return LocalizeSystem.Instance.GetLocalizedText(ID.ToString(), "idea_word", IdeaWord);
     }
 
-    public string GetObservationTxt() { return observationtxt; }
+    public string GetObservationTxt() { return LocalizeSystem.Instance.GetLocalizedText(ID.ToString(), "observation", observationtxt); }
 
-    public string GetIdeaVerb() { return IdeaVerb; }
+    public string GetIdeaVerb() { return LocalizeSystem.Instance.GetLocalizedText(ID.ToString(), "idea_verb", IdeaVerb); }
 
     public void SetIsDone(bool x)
     {
@@ -180,6 +195,7 @@ public class StateEnum : DataType, IReseteableScriptableObject, ILocalizable
           "infinitive_verb",
           nameof(InfinitiveVerb),
           InfinitiveVerb,
+          InfinitiveVerbNote,
           IdeaWordData? 77 : 13 // idea vs AP action
 
       );
@@ -188,18 +204,21 @@ public class StateEnum : DataType, IReseteableScriptableObject, ILocalizable
          "actioning",
          nameof(Actioning),
          Actioning,
+         ActionedNote,
          79
      );
         yield return new LocalizationEntry(
          "actioned",
          nameof(Actioned),
          Actioned,
+         ActionedNote,
          79
      );
         yield return new LocalizationEntry(
          "observation",
          nameof(observationtxt),
          observationtxt,
+         observationtxtNote,
          20
      );
 
@@ -207,32 +226,26 @@ public class StateEnum : DataType, IReseteableScriptableObject, ILocalizable
          "idea_verb",
          nameof(IdeaVerb),
          IdeaVerb,
+         IdeaVerbNote,
          52
      );
         yield return new LocalizationEntry(
          "idea_infinitive_verb",
          nameof(IdeaInfinitiveVerb),
          IdeaInfinitiveVerb,
+         IdeaInfinitiveVerbNote,
          52
      );
         yield return new LocalizationEntry(
          "idea_word",
          nameof(IdeaWord),
          IdeaWord,
+         IdeaWordNote,
          52
      );
 
     }
 
-    public string GetLocalizedText(string key, string language)
-    {
-        throw new NotImplementedException();
-    }
-
-    public void SetLocalizedText(string key, string language, string value)
-    {
-        throw new NotImplementedException();
-    }
 }
 
 

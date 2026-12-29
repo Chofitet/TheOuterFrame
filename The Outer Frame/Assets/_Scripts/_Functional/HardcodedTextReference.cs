@@ -11,7 +11,7 @@ public class HardcodedTextReference : MonoBehaviour
     public List<HardcodedTextEntry> GetHardcodedTexts()
         => hardcodedTexts;
 
-     private LocalizedTextComponentList localizedTexts;
+    private LocalizedTextComponentList localizedTexts;
 
     private void Reset()
     {
@@ -79,6 +79,8 @@ public class HardcodedTextReference : MonoBehaviour
             }
         }
     }
+
+
 }
 
 [System.Serializable]
@@ -89,8 +91,11 @@ public class HardcodedTextEntry
 
     [SerializeField] private string localizationID;
 
+    [SerializeField] private string localizationNote;
+
     public string Text => text;
     public string LocalizationID => localizationID;
+    public string LocalizationNote => localizationNote;
 
     public bool TrySetLocalizationID(string id)
     {

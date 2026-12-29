@@ -16,6 +16,8 @@ public class InGameText : ContentType
     [SerializeField, Min(0)]
     private int maxCharacters = 0;
 
+    [SerializeField][TextArea(minLines: 2, maxLines: 3)] string LocalizationNote;
+
     public override string GetText()
     {
         if (LocalizeSystem.Instance == null)
@@ -62,6 +64,7 @@ public class InGameText : ContentType
            "text",
            nameof(text),
            text,
+           LocalizationNote,
            maxCharacters
        );
     }
@@ -73,5 +76,13 @@ public class InGameText : ContentType
 
         this.ID = guid;
         return true;
+    }
+
+    public void SetLocalizationNote(string note)
+    {
+        if (LocalizationNote == note)
+            return;
+
+        LocalizationNote = note;
     }
 }

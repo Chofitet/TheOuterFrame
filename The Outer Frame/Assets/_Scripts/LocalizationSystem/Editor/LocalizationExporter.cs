@@ -218,7 +218,8 @@ public static class LocalizationExporter
                     worksheet.Cell(row, 3).Value = entry.Key;
                     int charactersLimit = GetCharactersLimit(entry, asset);
                     worksheet.Cell(row, 4).Value = charactersLimit;
-                    worksheet.Cell(row, 5).Value = entry.English;
+                    worksheet.Cell(row, 5).Value = entry.Note;
+                    worksheet.Cell(row, 6).Value = entry.English;
 
                     //worksheet.Cell(row, 6).Value = wordCount;
                     //worksheet.Cell(row, 7).Value = uniqueWordCount;
@@ -253,15 +254,15 @@ public static class LocalizationExporter
 
     private static void SetupSheet(IXLWorksheet worksheet)
     {
-        // Agregamos headers solamente si la hoja está vacía.
         if (worksheet.LastRowUsed() == null)
         {
             worksheet.Cell(1, 1).Value = "ContentID";
             worksheet.Cell(1, 2).Value = "FileName";
             worksheet.Cell(1, 3).Value = "Key";
             worksheet.Cell(1, 4).Value = "CharacterLimit";
-            worksheet.Cell(1, 5).Value = "English";
-            worksheet.Cell(1, 6).Value = "Spanish";
+            worksheet.Cell(1, 5).Value = "Context / Notes";
+            worksheet.Cell(1, 6).Value = "English";
+            worksheet.Cell(1, 7).Value = "Spanish";
 
             // Add Languages
 
@@ -275,11 +276,13 @@ public static class LocalizationExporter
             worksheet.Column(2).Width = 20;
             worksheet.Column(3).Width = 20;
             worksheet.Column(4).Width = 7;
-            worksheet.Column(5).Width = 40;
+            worksheet.Column(5).Width = 30;
             worksheet.Column(6).Width = 40;
+            worksheet.Column(7).Width = 40;
 
             worksheet.Column(5).Style.Alignment.WrapText = true;
             worksheet.Column(6).Style.Alignment.WrapText = true;
+            worksheet.Column(7).Style.Alignment.WrapText = true;
         }
     }
 
@@ -296,7 +299,6 @@ public static class LocalizationExporter
 
         SetupFindableSheet(worksheet);
 
-        // Recuperamos las filas existentes por ContentID.
         Dictionary<string, int> existingRows = new Dictionary<string, int>();
 
         foreach (var row in worksheet.RowsUsed().Skip(1))
@@ -356,9 +358,9 @@ public static class LocalizationExporter
             worksheet.Cell(row, 2).Value = word.name;
             worksheet.Cell(row, 3).Value = "FindableWordList";
             worksheet.Cell(row, 4).Value = 55;
+            worksheet.Cell(row, 5).Value = word.GetFindableWordLocalizationNote();
 
-
-            worksheet.Cell(row, 5).Value =
+            worksheet.Cell(row, 6).Value =
                 string.Join("\n", word.GetFindableList());
 
             exported++;

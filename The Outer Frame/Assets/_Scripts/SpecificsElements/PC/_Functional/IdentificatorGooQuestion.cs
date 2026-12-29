@@ -10,6 +10,10 @@ public class IdentificatorGooQuestion : ContentType, ILocalizable
     [SerializeField] int correctAnswer;
     int NumPage;
 
+    [FoldoutGroup("Localize Notes")]
+    [SerializeField][TextArea(minLines: 2, maxLines: 3)] string questionNote;
+    [FoldoutGroup("Localize Notes")]
+    [SerializeField][TextArea(minLines: 2, maxLines: 3)] string headlineTwoLinesNote;
     public void SetPage(int page)
     {
         NumPage = page;
@@ -30,6 +34,7 @@ public class IdentificatorGooQuestion : ContentType, ILocalizable
           "question",
           nameof(question),
           question,
+          questionNote,
           120
       );
 
@@ -39,6 +44,7 @@ public class IdentificatorGooQuestion : ContentType, ILocalizable
           $"answer{answers.IndexOf(ans)}",
           nameof(ans),
           ans,
+          "", // no implemented
           113
       );
 

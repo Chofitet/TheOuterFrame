@@ -53,6 +53,12 @@ public class DataBaseType : ContentType,  IReseteableScriptableObject, ILocaliza
     [SerializeField] string Technology;
     [SerializeField] string Type;
 
+    [FoldoutGroup("Localize Notes")]
+    [SerializeField][TextArea(minLines: 2, maxLines: 3)] string textNote;
+    [FoldoutGroup("Localize Notes")]
+    [SerializeField][TextArea(minLines: 2, maxLines: 3)] string CustomAclarationAlertNote;
+
+
 
     [SerializeField] List<ConditionalClass> Conditions = new List<ConditionalClass>();
     [NonSerialized] bool isWordAccessFound;
@@ -193,6 +199,7 @@ public class DataBaseType : ContentType,  IReseteableScriptableObject, ILocaliza
            "text",
            nameof(text),
            text,
+           textNote,
            1000000
        );
 
@@ -204,6 +211,7 @@ public class DataBaseType : ContentType,  IReseteableScriptableObject, ILocaliza
                  $"db_{field.Key}",
                  field.Key.ToString(),
                  field.Value,
+                 "", // no implemented
                  19
              );
         }

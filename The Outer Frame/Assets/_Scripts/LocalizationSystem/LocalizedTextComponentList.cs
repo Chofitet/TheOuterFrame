@@ -84,12 +84,31 @@ public class LocalizedTextComponentList : MonoBehaviour
 
     private void OnValidate()
     {
+        if (reference == null)
+            reference = GetComponent<HardcodedTextReference>();
+
         foreach (InGameText content in contents)
         {
             if (content == null)
                 continue;
 
             content.SetLocalizationSettings(textType, maxCharacters);
+        }
+
+        if (reference == null)
+            return;
+
+        foreach (HardcodedTextEntry entry in reference.GetHardcodedTexts())
+        {
+            if (entry == null || string.IsNullOrEmpty(entry.LocalizationID))
+                continue;
+
+            InGameText content = GetContentByID(entry.LocalizationID);
+
+            if (content == null)
+                continue;
+
+            content.SetLocalizationNote(entry.LocalizationNote);
         }
     }
 }
