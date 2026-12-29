@@ -6,6 +6,8 @@ using UnityEngine.UI;
 
 public class SettingsManager : MonoBehaviour
 {
+
+    [SerializeField] GameEvent OnSaveGame;
     void Start()
     {
         SetResolutionDropDown();
@@ -22,7 +24,18 @@ public class SettingsManager : MonoBehaviour
 
     public void VisivilityOfMenu(bool x)
     {
-        Menu.SetActive(x);
+        if (!x)
+        {
+            GetComponent<CanvasGroup>().alpha = 0;
+            GetComponent<CanvasGroup>().interactable = false;
+            GetComponent<CanvasGroup>().blocksRaycasts = false;
+        }
+        else
+        {
+            GetComponent<CanvasGroup>().alpha = 1;
+            GetComponent<CanvasGroup>().interactable = true;
+            GetComponent<CanvasGroup>().blocksRaycasts = true;
+        }
     }
 
     public void ApplyBtn()
@@ -30,17 +43,20 @@ public class SettingsManager : MonoBehaviour
         ConfirmResolution();
         ConfirmQuality();
         VisivilityOfMenu(false);
+        ConfirmLanguage();
+
+        OnSaveGame?.Invoke(this, null);
     }
 
     public void BackBTN()
     {
         VisivilityOfMenu(false);
+        BackLanguage();
     }
 
     ///------------------------ Quality ------------------------------------///
     [SerializeField] bool EnableQualityOp = true;
     [SerializeField] TMP_Dropdown qualityDropdown;
-    [SerializeField] GameObject Menu;
     int quality = 5;
 
     public void SetQuality()
@@ -125,6 +141,8 @@ public class SettingsManager : MonoBehaviour
 
     [SerializeField] TMP_Dropdown LanguageDropDown;
     int SelectedLanguage;
+    int LastLanguage;
+
     void SetLanguagesDropDown()
     {
         List<string> LanguageStringList = new List<string>();
@@ -142,11 +160,14 @@ public class SettingsManager : MonoBehaviour
                 LanguageStringList.Add(newLanguage);
             }
 
+            if(language == LocalizeSystem.Instance.GetCurrentLanguage()) currectLanguageIndex = index;
+
             index++;
         }
         LanguageDropDown.AddOptions(LanguageStringList);
         LanguageDropDown.value = currectLanguageIndex;
         LanguageDropDown.RefreshShownValue();
+        LastLanguage = LanguageDropDown.value;
     }
 
     public void SetLanguage()
@@ -158,4 +179,19 @@ public class SettingsManager : MonoBehaviour
 
         LocalizeSystem.Instance.SetLanguageByName(languageName);
     }
+
+    public void BackLanguage()
+    {
+        LanguageDropDown.value = LastLanguage;
+        LanguageDropDown.RefreshShownValue();
+        string languageName = LanguageDropDown.options[LanguageDropDown.value].text;
+
+        LocalizeSystem.Instance.SetLanguageByName(languageName);
+    }
+
+    void ConfirmLanguage()
+    {
+        LastLanguage = LanguageDropDown.value;
+    }
+
 }

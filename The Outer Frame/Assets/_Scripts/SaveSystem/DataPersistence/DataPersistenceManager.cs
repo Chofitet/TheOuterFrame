@@ -174,6 +174,7 @@ public class DataPersistenceManager : MonoBehaviour
         }
     }
 
+    public void SaveGame(Component sender, object obj) => SaveGame();
     public void SaveGame()
     {
         // return right away if data persistence is disabled
@@ -188,6 +189,10 @@ public class DataPersistenceManager : MonoBehaviour
             Debug.LogWarning("No data was found. A New Game needs to be started before data can be saved.");
             return;
         }
+
+        dataPersistenceObjects.RemoveAll(s =>
+             s == null ||
+             (s is UnityEngine.Object obj && obj == null));
 
         // pass the data to other scripts so they can update it
         foreach (IDataPersistence dataPersistenceObj in dataPersistenceObjects) 

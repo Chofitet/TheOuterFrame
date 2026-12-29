@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Playables;
 
 public class LocalizeSystem : MonoBehaviour, IDataPersistence
 {
@@ -15,6 +16,7 @@ public class LocalizeSystem : MonoBehaviour, IDataPersistence
 
     public Action OnLanguageChanged;
 
+
     public List<LanguageData> LanguagesList = new List<LanguageData>()
     {
         new LanguageData("en", "English"),
@@ -24,6 +26,7 @@ public class LocalizeSystem : MonoBehaviour, IDataPersistence
 
     private void Awake()
     {
+        
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
@@ -34,7 +37,9 @@ public class LocalizeSystem : MonoBehaviour, IDataPersistence
         DontDestroyOnLoad(gameObject);
 
         CurrentLanguage = LanguagesList[0];
+
     }
+
 
     public void SetLanguage(LanguageData language)
     {
@@ -150,6 +155,12 @@ public class LocalizeSystem : MonoBehaviour, IDataPersistence
 
         return LanguagesList[0];
     }
+
+    public LanguageData GetCurrentLanguage()
+    {
+        return CurrentLanguage;
+    }
+
 
     public void LoadData(GameData data)
     {
