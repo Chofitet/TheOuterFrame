@@ -31,7 +31,7 @@ public class WordToRemember : MonoBehaviour
         word = _word;
         foreach (TMP_Text textField in textFields)
         {
-            textField.text = _word.GetName();
+            textField.text = _word.GetName(true);
 
             Invoke("UpdateMesh", 0.1f);
         }
@@ -44,7 +44,7 @@ public class WordToRemember : MonoBehaviour
         int index = 0;
         foreach (MemberWordsModels paperModelData in models)
         {
-            GameObject paper = paperModelData.GetModel(word.GetName().Length);
+            GameObject paper = paperModelData.GetModel(word.GetName(true).Length);
 
 
             if (paper)

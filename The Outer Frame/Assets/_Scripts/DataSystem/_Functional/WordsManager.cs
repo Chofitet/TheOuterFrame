@@ -74,35 +74,35 @@ public class WordsManager : MonoBehaviour
     public ReportType RequestReport(WordData _word, StateEnum state)
     {
         ReportType report = FindWordInList(_word).GetReport(state);
-        if (!report) Debug.LogWarning(_word.GetName() + " " + state.name + " report was not assigned");
+        if (!report) Debug.LogWarning(_word.GetName(false) + " " + state.name + " report was not assigned");
         return report;
     }
 
     public ReportType RequestSpecificReport(WordData _word, StateEnum state)
     {
         ReportType report = FindWordInList(_word).GetReportFromState(state);
-        if (!report) Debug.LogWarning(_word.GetName() + " " + state.name + " report was not assigned");
+        if (!report) Debug.LogWarning(_word.GetName(false) + " " + state.name + " report was not assigned");
         return report;
     }
 
     public TVNewType RequestNew(WordData _word, StateEnum state)
     {
         TVNewType _new = FindWordInList(_word).GetTVnew(state);
-        if (!_new) Debug.LogWarning(_word.GetName() + " " + state.name + " new was not assigned");
+        if (!_new) Debug.LogWarning(_word.GetName(false) + " " + state.name + " new was not assigned");
         return _new;
     }
 
     public DataBaseType RequestBDWikiData(WordData _word)
     {
         DataBaseType DB = FindWordInList(_word).GetDB();
-        if (!DB) Debug.LogWarning(_word.GetName() + " Data Base was not assigned");
+        if (!DB) Debug.LogWarning(_word.GetName(false) + " Data Base was not assigned");
         return DB;
     }
 
     public List<CallType> RequestCall(WordData _word)
     {
         List < CallType > calls = FindWordInList(_word).GetCall();
-        if (calls.Count == 0) Debug.LogWarning(_word.GetName() + " has no more calls");
+        if (calls.Count == 0) Debug.LogWarning(_word.GetName(false) + " has no more calls");
         return calls;
     }
     public List<CallType> GetAllCathedCalls(WordData word)
@@ -186,7 +186,7 @@ public class WordsManager : MonoBehaviour
                 return w;
             }
         }
-        if(_word != null)Debug.LogWarning("The word " + _word.GetName() + " is not assigned in the Word Manager");
+        if(_word != null)Debug.LogWarning("The word " + _word.GetName(false) + " is not assigned in the Word Manager");
         return null;
     }
 

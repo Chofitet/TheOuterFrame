@@ -47,7 +47,7 @@ public class ProgressorManager : MonoBehaviour
 
         if (!report)
         {
-            Debug.LogWarning("No " + state.GetInfinitiveVerb() + " reports to show in " + _word.GetName());
+            Debug.LogWarning("No " + state.GetInfinitiveVerb() + " reports to show in " + _word.GetName(false));
             return;
         }
 

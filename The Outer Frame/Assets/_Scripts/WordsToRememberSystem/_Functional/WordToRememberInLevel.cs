@@ -18,7 +18,7 @@ public class WordToRememberInLevel : MonoBehaviour
 
         foreach (GameObject model in models) { model.SetActive(false); }
         models[word.GetMemberWordNumPaperModel()].SetActive(true);
-        texts[word.GetMemberWordNumPaperModel()].text = _word.GetName();
+        texts[word.GetMemberWordNumPaperModel()].text = _word.GetName(true);
     }
 
     public void GetOut(Component sender, object obj)

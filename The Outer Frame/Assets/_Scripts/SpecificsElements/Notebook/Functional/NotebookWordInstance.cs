@@ -45,7 +45,7 @@ public class NotebookWordInstance : MonoBehaviour
     {
         if(_processManager != null) processManager = _processManager;
         wordReference = word;
-        text.text = wordReference.GetName();
+        text.text = wordReference.GetName(true);
         btn.GetComponent<OnClickDownEvent>().onPointerDown.AddListener(SetSelectedWord);
 
 
@@ -182,9 +182,9 @@ public class NotebookWordInstance : MonoBehaviour
     }
     public void ReplaceWord(WordData word)
     {
-        text.text = wordReference.GetName();
+        text.text = wordReference.GetName(true);
 
-        ReplaceWordAnim( text, false, text, true, word.GetName());
+        ReplaceWordAnim( text, false, text, true, word.GetName(true));
         
         OnInactiveReplaceWord?.Invoke(this, wordReference);
         wordReference = word;
@@ -222,7 +222,7 @@ public class NotebookWordInstance : MonoBehaviour
     {
         wordReference = word;
         word.SetIsFound();
-        text.text = wordReference.GetName();
+        text.text = wordReference.GetName(true);
     }
 
     public void SetIsFinalReport()
@@ -275,8 +275,8 @@ public class NotebookWordInstance : MonoBehaviour
             return;
         }
 
-       text.text = "<u>" + wordReference.GetName() + "</u>";
-        if (actualView == ViewStates.BoardView) text.text = wordReference.GetName();
+       text.text = "<u>" + wordReference.GetName(true) + "</u>";
+        if (actualView == ViewStates.BoardView) text.text = wordReference.GetName(true);
         WordSelectedInNotebook.Notebook.SetSelectedWord(wordReference);
         isActiveInBoard = false;
         btn.enabled = false;
@@ -303,12 +303,12 @@ public class NotebookWordInstance : MonoBehaviour
 
     void forceSelectWord()
     {
-        text.text = "<u>" + wordReference.GetName() + "</u>";
+        text.text = "<u>" + wordReference.GetName(true) + "</u>";
         WordSelectedInNotebook.Notebook.SetSelectedWord(wordReference);
     }
     void UnSelectWord()
     {
-        text.text = wordReference.GetName();
+        text.text = wordReference.GetName(true);
         btn.enabled = true;
     }
 
@@ -319,7 +319,7 @@ public class NotebookWordInstance : MonoBehaviour
         if (isinactive) return;
         if (actualView != ViewStates.OnTakeSomeInBoard && actualView != ViewStates.BoardView) if (!wordReference.GetInactiveStateSeen()) btn.enabled = true;
         if (isInWritingFade) return;
-        text.text = wordReference.GetName();
+        text.text = wordReference.GetName(true);
         
     }
 
@@ -389,7 +389,7 @@ public class NotebookWordInstance : MonoBehaviour
     {
         thicknessSequence?.Kill();
 
-        text.text = wordReference.GetName();
+        text.text = wordReference.GetName(true );
 
         btn.enabled = false;
     }

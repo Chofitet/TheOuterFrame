@@ -89,7 +89,7 @@ public class FindableWordsManager : MonoBehaviour
                 auxObj.transform.SetParent(textField.transform, false);
                 auxObj.transform.localPosition = w.GetPosition();
                 auxObj.transform.localRotation = Quaternion.identity;
-                auxObj.name = "FindableBTN_" + w.GetWordData().GetName();
+                auxObj.name = "FindableBTN_" + w.GetWordData().GetName(false);
                 auxObj.GetComponent<FindableWordBTNController>().enabled = true;
                 auxObj.GetComponent<FindableWordBTNController>().Initialization(w.GetWordData(), w.GetWidth(), w.GetHeigth(), textField, w.GeisRepitedButton(), _comesFromDBTitle, _comesFromNewEmergency, comesFrom);
                 FindableWordsBTNs.Add(auxObj);

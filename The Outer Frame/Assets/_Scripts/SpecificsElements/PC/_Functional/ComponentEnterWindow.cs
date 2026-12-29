@@ -64,7 +64,7 @@ public class ComponentEnterWindow : MonoBehaviour
         if (!content.activeSelf) return;
         WordData _word = (WordData)obj;
         TryAccessWord = _word;
-        SearchBar.text = DeleteSpetialCharacter(TryAccessWord.GetName());
+        SearchBar.text = DeleteSpetialCharacter(TryAccessWord.GetName(true));
         StopCoroutine(IdleSearchBarAnim());
         textAnim.SetCharacterPerSecond();
         isWaitingAWord = false;

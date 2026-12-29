@@ -64,7 +64,7 @@ public class AccessWordWindow : MonoBehaviour
         if (!Conteiner.activeSelf) return;
         WordData _word = (WordData)obj;
         TryAccessWord = _word;
-        SearchBar.text = DeleteSpetialCharacter(TryAccessWord.GetName());
+        SearchBar.text = DeleteSpetialCharacter(TryAccessWord.GetName(true));
         StopCoroutine(IdleSearchBarAnim());
         textAnim.SetCharacterPerSecond();
         isWaitingAWord = false;

@@ -32,7 +32,7 @@ public class LogEntryController : MonoBehaviour
         }
         else
         {
-            SubjectTxt.text = WordsManager.WM.FindWordWithPhoneNum(data.word).GetName();
+            SubjectTxt.text = WordsManager.WM.FindWordWithPhoneNum(data.word).GetName(true);
 
         }
 

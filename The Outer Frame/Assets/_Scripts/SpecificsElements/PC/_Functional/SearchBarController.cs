@@ -18,7 +18,7 @@ public class SearchBarController : MonoBehaviour
     }
     public void EnterAWord(WordData word)
     {
-        SearchBarText.text = " " + word.GetName().Replace("?", "").Replace("!", "");
+        SearchBarText.text = " " + word.GetName(true).Replace("?", "").Replace("!", "");
         SearchBarText.GetComponent<TypingAnimText>().AnimateTyping();
     }
 

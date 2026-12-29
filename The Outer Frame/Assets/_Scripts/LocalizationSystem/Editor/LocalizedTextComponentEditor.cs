@@ -146,6 +146,7 @@ public static class LocalizedTextComponentEditor
 
         foreach (var component in listComponents)
         {
+            if (component.NoProcess) continue;
             if (ProcessTextList(component, ref created, ref updated, ref unchanged))
                 changed = true;
         }

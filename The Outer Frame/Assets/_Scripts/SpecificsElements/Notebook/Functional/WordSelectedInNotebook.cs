@@ -145,7 +145,7 @@ public class WordSelectedInNotebook : MonoBehaviour
         foreach(WordData num in WordsFound)
         {
             if (!num.GetIsAPhoneNumber()) continue;
-            if(num.GetName() == word.GetPhoneNumber())
+            if(num.GetName(false) == word.GetPhoneNumber())
             {
                 aux = num;
                 

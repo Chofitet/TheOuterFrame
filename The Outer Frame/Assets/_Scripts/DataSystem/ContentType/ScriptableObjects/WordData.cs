@@ -247,7 +247,7 @@ public class WordData : DataType, IReseteableScriptableObject, ILocalizable
         {
             if (!call)
             {
-                Debug.LogWarning("The word " + GetName() + "have a empy call");
+                Debug.LogWarning("The word " + GetName(false) + "have a empy call");
                 return;
             }
             call.SetWord(this);
@@ -488,7 +488,7 @@ public class WordData : DataType, IReseteableScriptableObject, ILocalizable
         {
             if (DB == null)
             {
-                Debug.Log("The word " + GetName() + " have a null update database");
+                Debug.Log("The word " + GetName(false) + " have a null update database");
                 continue;
             }
             if (DB.CheckConditionals() && !DataBaseEmpy)
@@ -523,7 +523,11 @@ public class WordData : DataType, IReseteableScriptableObject, ILocalizable
         }
         return VilifiedNew; }
 
-    public string GetName() { return wordName; }
+    public string GetName(bool UseTranslation) {
+
+        if (LocalizeSystem.Instance && UseTranslation) return LocalizeSystem.Instance.GetLocalizedText(ID.ToString(), "word_name", wordName);
+        else return wordName;
+    }
 
     public string FindFindableName(string wordCompere, bool comesFromDBTitle = false)
     {
@@ -533,7 +537,7 @@ public class WordData : DataType, IReseteableScriptableObject, ILocalizable
         if (comesFromDBTitle)
             return RemoveNonWordChars(GetDatabaseNameVersion().Trim());
 
-        foreach (string s in RuntimeFindableAs)
+        foreach (string s in LocalizedFindableAs)
         {
             string normalizedFindable = RemoveNonWordChars(s.Trim());
 
@@ -561,20 +565,21 @@ public class WordData : DataType, IReseteableScriptableObject, ILocalizable
 
     public string GetFormNameVersion()
     {
-        if (FormNameVersion == "") return wordName;
-        else return FormNameVersion;
+        if (FormNameVersion == "") return LocalizeSystem.Instance.GetLocalizedText(ID.ToString(), "word_name", wordName);
+        else return LocalizeSystem.Instance.GetLocalizedText(ID.ToString(), "form_name_version", FormNameVersion);
     }
-
     public string GetDatabaseNameVersion()
     {
         if (DatabaseNameVersion == "") return GetFormNameVersion();
-        else return DatabaseNameVersion;
+        else return LocalizeSystem.Instance.GetLocalizedText(ID.ToString(), "data_base_name_version", DatabaseNameVersion);
     }
-    public string GetProgressorNameVersion() 
+    public string GetProgressorNameVersion()
     {
         if (ProgressorNameVersion == "") return GetFormNameVersion();
-        else return ProgressorNameVersion; 
+        else return LocalizeSystem.Instance.GetLocalizedText(ID.ToString(), "progressor_base_name_version", ProgressorNameVersion); 
     }
+
+
     public string GetPhoneNumber() { return PhoneNumber; }
     public bool GetIsPhoneNumberFound() { return isPhoneNumberFound; }
     public void SetIsPhoneNumberFound()
@@ -658,7 +663,7 @@ public class WordData : DataType, IReseteableScriptableObject, ILocalizable
     {
         string WordToRemove = "";
 
-        foreach(string s in RuntimeFindableAs)
+        foreach(string s in FindableAs)
         {
             if(foundAsTxt == s)
             {
@@ -666,29 +671,41 @@ public class WordData : DataType, IReseteableScriptableObject, ILocalizable
             }
         }
 
-        RuntimeFindableAs.Remove(WordToRemove);
+        FindableAs.Remove(WordToRemove);
     }
 
-    List<string> RuntimeFindableAs;
+    List<string> InitFindableAs;
+    List<string> LocalizedFindableAs;
+
     void SaveFindableAs()
     {
-        RuntimeFindableAs = new List<string>(FindableAs);
-        if (LocalizeSystem.Instance) RuntimeFindableAs = LocalizeSystem.Instance.GetLocalizedFindableWords(ID.ToString(), FindableAs);
+        InitFindableAs = new List<string>(FindableAs);
         AddFormDataBaseOnFindableAs();
+
+        LocalizedFindableAs = new List<string>(FindableAs);
+        List<string> auxLocalizedFindableAs = new List<string>();
+
+        if (LocalizeSystem.Instance) auxLocalizedFindableAs = LocalizeSystem.Instance.GetLocalizedFindableWords(ID.ToString(), FindableAs);
+
+        LocalizedFindableAs = FindableAs
+        .Concat(auxLocalizedFindableAs)
+        .Where(x => !string.IsNullOrWhiteSpace(x))
+        .Distinct()
+        .ToList();
+
     }
 
     void RestartFindableAs()
     {
-        //FindableAs = new List<string>(InitFindableAs);
+        FindableAs = new List<string>(InitFindableAs);
+        LocalizedFindableAs.Clear();
     }
 
     public List<string> GetFindableList() { return FindableAs; }
 
-    public List<string> GetRuntimeFindableList() { return FindableAs; }
-
     void AddFormDataBaseOnFindableAs()
     {
-        if (DatabaseNameVersion != "" && AddDatabaseVersionOnFindableList) RuntimeFindableAs.Add(LocalizeSystem.Instance.GetLocalizedText(ID.ToString(), "data_base_name_version",DatabaseNameVersion));
+        if (DatabaseNameVersion != "" && AddDatabaseVersionOnFindableList) FindableAs.Add(DatabaseNameVersion);
     }
 
     public TimeData GetTimeOfState(StateEnum state)
@@ -717,7 +734,7 @@ public class WordData : DataType, IReseteableScriptableObject, ILocalizable
     public string GetWordFirstLocationAppear()
     {
         if (!isPendingToShowLocation) return string.Empty;
-        else return ApInformLocation;
+        else return LocalizeSystem.Instance.GetLocalizedText(ID.ToString(), "ap_inform_location", ApInformLocation);
     }
 
     public void SetAppearOnReport()

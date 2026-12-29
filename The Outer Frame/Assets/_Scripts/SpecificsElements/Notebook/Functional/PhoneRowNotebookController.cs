@@ -46,15 +46,15 @@ public class PhoneRowNotebookController : MonoBehaviour
         {
             // escribir palabra + num
 
-            phonesController.AddAction(WritingAnim(txtName, word.GetName()));
-            phonesController.AddAction(WritingAnim(Num, wordNum.GetName()));
+            phonesController.AddAction(WritingAnim(txtName, word.GetName(true)));
+            phonesController.AddAction(WritingAnim(Num, wordNum.GetName(true)));
             SetNumState(NumberStates.FoundWithWord);
         }
         else
         {
             // escribir ?? + num
             phonesController.AddAction(WritingAnim(txtName, "?????"));
-            phonesController.AddAction(WritingAnim(Num, wordNum.GetName()));
+            phonesController.AddAction(WritingAnim(Num, wordNum.GetName(true)));
             SetNumState(NumberStates.FoundWithoutWord);
         }
 
@@ -92,7 +92,7 @@ public class PhoneRowNotebookController : MonoBehaviour
     {
         //remplazar los ??? por la palabra
         phonesController.AddAction(EraseAnim(txtName));
-        phonesController.AddAction(WritingAnim(txtName, word.GetName()));
+        phonesController.AddAction(WritingAnim(txtName, word.GetName(true)));
         
         SetNumState(NumberStates.FoundWithWord);
 
@@ -153,10 +153,10 @@ public class PhoneRowNotebookController : MonoBehaviour
             OnElementBtn?.Invoke(this, ViewStates.PinchofonoView);
             GoToPinchofono = StartCoroutine(PressNumberBehaviour());
             if (ActualState == NumberStates.FoundWithWord) ClearWordUnderline(true);
-             Num.text = $"<u>{wordNum.GetName()}</u>";
+             Num.text = $"<u>{wordNum.GetName(true)}</u>";
             return;
         }
-        Num.text = $"<u>{wordNum.GetName()}</u>";
+        Num.text = $"<u>{wordNum.GetName(true)}</u>";
         if(ActualState == NumberStates.FoundWithWord) ClearWordUnderline(true);
         WordSelectedInNotebook.Notebook.SetSelectedWord(wordNum);
 
@@ -261,13 +261,13 @@ public class PhoneRowNotebookController : MonoBehaviour
     public void ReplaceWordInstantly(WordData _word)
     {
         word = _word;
-        txtName.text = word.GetName();
+        txtName.text = word.GetName(true);
     }
 
     public void ReplaceNumInstantly(WordData _word)
     {
         wordNum = _word;
-        Num.text = word.GetName();
+        Num.text = word.GetName(true);
     }
 
     void SetNumState(NumberStates newState)
@@ -305,8 +305,8 @@ public class PhoneRowNotebookController : MonoBehaviour
 
     public void PressWord()
     {
-        txtName.text = "<u>" + word.GetName() + "</u>";
-        if (actualView == ViewStates.BoardView) txtName.text = word.GetName();
+        txtName.text = "<u>" + word.GetName(true) + "</u>";
+        if (actualView == ViewStates.BoardView) txtName.text = word.GetName(true);
         WordSelectedInNotebook.Notebook.SetSelectedWord(word);
         if (NumBtn.enabled) ClearNumdUnderline(true);
         isActiveInBoard = false;
@@ -319,7 +319,7 @@ public class PhoneRowNotebookController : MonoBehaviour
     }
     void UnSelectWord()
     {
-        txtName.text = word.GetName();
+        txtName.text = word.GetName(true);
         WordBtn.enabled = true;
     }
 
@@ -330,14 +330,14 @@ public class PhoneRowNotebookController : MonoBehaviour
         if (isinactive) return;
         WordBtn.enabled = true;
         if(isInWritingFade) return; 
-        txtName.text = word.GetName();
+        txtName.text = word.GetName(true);
     }
     public void ClearNumdUnderline( bool clearDirectly = false)
     {
         if (!clearDirectly) if (WordSelectedInNotebook.Notebook.GetSelectedWord() == wordNum) return;
         NumBtn.enabled = true;
         if (isInWritingFade) return;
-        Num.text = wordNum.GetName();
+        Num.text = wordNum.GetName(true);
     }
 
    
@@ -396,7 +396,7 @@ public class PhoneRowNotebookController : MonoBehaviour
     {
         thicknessSequence?.Kill();
 
-        txtName.text = word.GetName();
+        txtName.text = word.GetName(true);
 
         WordBtn.enabled = false;
     }

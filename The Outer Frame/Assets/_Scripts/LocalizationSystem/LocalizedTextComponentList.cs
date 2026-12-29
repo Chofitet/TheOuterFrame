@@ -7,7 +7,7 @@ public class LocalizedTextComponentList : MonoBehaviour
 {
     [SerializeField] private HardcodedTextReference reference;
     [SerializeField] private List<InGameText> contents = new();
-
+    public bool NoProcess;
     [SerializeField] private InGameTextType textType;
 
     [SerializeField, Min(0)]
